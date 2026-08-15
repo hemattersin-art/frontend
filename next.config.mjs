@@ -11,6 +11,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'picsum.photos',
       },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.pravatar.cc',
+      },
       // NOTE: Supabase storage URLs are NOT included here because we use a proxy route
       // All Supabase images should go through /api/images/... proxy route which handles
       // authentication and signed URLs properly. Including Supabase here causes Next.js

@@ -16,7 +16,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
       number: "01",
       title: "Tell Us What's Important",
       gradient: "radial-gradient(circle at top right, #fffdff 0%, #fffdff 30%, #d6cae9 50%, #b19cd3 100%)",
-      tags: ["Assessment", "Child counseling", "Better parenting"],
+      tags: ["Assessment", "Client counseling", "Better parenting"],
       description: "Choose what do you want to prioritize to get started."
     },
     {
@@ -24,7 +24,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
       number: "02", 
       title: "Explore Your Matches",
       gradient: "conic-gradient(at 50% 50%, #ecfdf5 0deg, #d1fae5 140deg, #a7f3d0 280deg, #ecfdf5 360deg)",
-      description: "Choose a therapist for you and your child."
+      description: "Choose a therapist for you and your client."
     },
     {
       id: 3,
@@ -348,7 +348,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
         {/* Inline CTA under the heading */}
         <div className="mt-3 mb-8 md:mb-6 text-center md:text-center max-w-full md:max-w-4xl mx-auto px-4">
           <h2 className="how-it-works-heading text-center text-base md:text-xl lg:text-2xl" style={{ fontSize: '24px', fontWeight: 600, lineHeight: '1.1' }}>
-            {heading || "Start Your Child's Therapy Journey Towards a Happier, Calmer Home"}
+            {heading || "Start Your Client's Therapy Journey Towards a Happier, Calmer Home"}
           </h2>
           {ctaText && (
             <p className="text-center mt-2 text-sm md:text-base" style={{ color: '#3f2e73', fontWeight: 500 }}>
@@ -431,7 +431,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
                             <div className="relative" style={{ width: '200px', height: '200px', padding: 0, margin: 0 }}>
                               <Image
                                 src="/How it works 2 Inner.webp"
-                                alt="Child psychologist profile card used to match families with therapists"
+                                alt="psychologist profile card used to match families with therapists"
                                 width={200}
                                 height={200}
                                 className="object-contain"
@@ -482,7 +482,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
                             <div className="relative" style={{ width: '170px', height: '170px', padding: 0, margin: 0 }}>
                               <Image
                                 src="/How it works 4 Inner.webp"
-                                alt="Online child counseling session illustration on a laptop"
+                                alt="Online client counseling session illustration on a laptop"
                                 width={170}
                                 height={170}
                                 className="object-contain"
@@ -584,7 +584,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </div>
-                  <h3 className="how-it-works-tag-pill text-gray-900 whitespace-nowrap text-center tracking-tight" style={{ letterSpacing: '-0.01em' }}>Child counseling</h3>
+                  <h3 className="how-it-works-tag-pill text-gray-900 whitespace-nowrap text-center tracking-tight" style={{ letterSpacing: '-0.01em' }}>Client counseling</h3>
                 </div>
                 <div className="bg-white/90 rounded-full px-3 py-1.5 border border-gray-200 flex items-center gap-2 w-fit">
                   <div className="w-5 h-5 rounded-full border border-gray-800 flex items-center justify-center flex-shrink-0">
@@ -624,7 +624,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
                 <div className="relative" style={{ width: '220px', height: '220px', padding: 0, margin: 0, marginBottom: 0 }}>
                   <Image
                     src="/How it works 2 Inner.webp"
-                    alt="Child psychologist profile card used to match families with therapists"
+                    alt="psychologist profile card used to match families with therapists"
                     width={220}
                     height={220}
                     className="object-contain"
@@ -649,7 +649,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
             </div>
 
             <p className="mb-2.5 text-center" style={{ marginTop: '-15px', marginBottom: '10px', lineHeight: '1.2' }}>
-              Choose a therapist for you and your child.
+              Choose a therapist for you and your client.
             </p>
           </div>
 
@@ -708,7 +708,7 @@ export default function HowItWorks({ heading, ctaText } = {}) {
               <div className="relative" style={{ width: '190px', height: '190px', padding: 0, margin: 0, marginBottom: 0 }}>
                 <Image
                   src="/How it works 4 Inner.webp"
-                  alt="Online child counseling session illustration on a laptop"
+                  alt="Online client counseling session illustration on a laptop"
                   width={190}
                   height={190}
                   className="object-contain"

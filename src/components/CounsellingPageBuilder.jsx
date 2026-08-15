@@ -72,9 +72,9 @@ export default function CounsellingPageBuilder({
       { title: 'Depression', description: 'Support for mood and emotional wellbeing', link: '/counselling/anxiety-sadness' }
     ],
     info_cards: normalizeInfoCards([
-      { icon: 'speech-bubble', iconColor: 'purple', title: "Find licensed therapist to support your child's bigger emotions", description: "Child therapy provides a safe and nurturing space where children can express their feelings, build coping skills, and navigate challenges like anxiety, behavior issues, or school stress.", cta: 'Find a therapist', ctaLink: '/counselling', link: '/counselling' },
-      { icon: 'pill', iconColor: 'green', title: "Get clarity with experts for your child's needs and strengths", description: "Understanding your child’s strengths and challenges is the key to giving the right support. Child Assessments help identify learning, attention, or emotional concerns like ADHD or autism.", cta: 'Book an assessment', ctaLink: '/assessments', link: '/assessments' },
-      { icon: 'combination', iconColor: 'blue', title: "Learn strategies and tools to be a better parent that you always wanted to be", description: "Parenting doesn’t come with a manual—but with supportive parenting counseling, you can learn effective ways to manage behaviour, communicate better, and understand your child’s emotions.", cta: 'Start parent coaching', ctaLink: '/better-parenting', link: '/better-parenting' }
+      { icon: 'speech-bubble', iconColor: 'purple', title: "Find licensed therapist to support your client's bigger emotions", description: "Client therapy provides a safe and nurturing space where clients can express their feelings, build coping skills, and navigate challenges like anxiety, behavior issues, or school stress.", cta: 'Find a therapist', ctaLink: '/counselling', link: '/counselling' },
+      { icon: 'pill', iconColor: 'green', title: "Get clarity with experts for your client's needs and strengths", description: "Understanding your client’s strengths and challenges is the key to giving the right support. Client Assessments help identify learning, attention, or emotional concerns like ADHD or autism.", cta: 'Book an assessment', ctaLink: '/assessments', link: '/assessments' },
+      { icon: 'combination', iconColor: 'blue', title: "Learn strategies and tools to be a better family that you always wanted to be", description: "Parenting doesn’t come with a manual—but with supportive parenting counseling, you can learn effective ways to manage behaviour, communicate better, and understand your client’s emotions.", cta: 'Start family coaching', ctaLink: '/better-parenting', link: '/better-parenting' }
     ]),
     videos: [],
     reviews: [],
@@ -124,9 +124,9 @@ export default function CounsellingPageBuilder({
           { title: 'Depression', description: 'Support for mood and emotional wellbeing', link: '/counselling/anxiety-sadness' }
         ],
         info_cards: normalizeInfoCards(initialData.info_cards || [
-          { icon: 'speech-bubble', iconColor: 'purple', title: "Find licensed therapist to support your child's bigger emotions", description: "Child therapy provides a safe and nurturing space where children can express their feelings, build coping skills, and navigate challenges like anxiety, behavior issues, or school stress.", cta: 'Find a therapist', ctaLink: '/counselling', link: '/counselling' },
-          { icon: 'pill', iconColor: 'green', title: "Get clarity with experts for your child's needs and strengths", description: "Understanding your child’s strengths and challenges is the key to giving the right support. Child Assessments help identify learning, attention, or emotional concerns like ADHD or autism.", cta: 'Book an assessment', ctaLink: '/assessments', link: '/assessments' },
-          { icon: 'combination', iconColor: 'blue', title: "Learn strategies and tools to be a better parent that you always wanted to be", description: "Parenting doesn’t come with a manual—but with supportive parenting counseling, you can learn effective ways to manage behaviour, communicate better, and understand your child’s emotions.", cta: 'Start parent coaching', ctaLink: '/better-parenting', link: '/better-parenting' }
+          { icon: 'speech-bubble', iconColor: 'purple', title: "Find licensed therapist to support your client's bigger emotions", description: "Client therapy provides a safe and nurturing space where clients can express their feelings, build coping skills, and navigate challenges like anxiety, behavior issues, or school stress.", cta: 'Find a therapist', ctaLink: '/counselling', link: '/counselling' },
+          { icon: 'pill', iconColor: 'green', title: "Get clarity with experts for your client's needs and strengths", description: "Understanding your client’s strengths and challenges is the key to giving the right support. Client Assessments help identify learning, attention, or emotional concerns like ADHD or autism.", cta: 'Book an assessment', ctaLink: '/assessments', link: '/assessments' },
+          { icon: 'combination', iconColor: 'blue', title: "Learn strategies and tools to be a better family that you always wanted to be", description: "Parenting doesn’t come with a manual—but with supportive parenting counseling, you can learn effective ways to manage behaviour, communicate better, and understand your client’s emotions.", cta: 'Start family coaching', ctaLink: '/better-parenting', link: '/better-parenting' }
         ]),
         videos: initialData.videos || [],
         reviews: initialData.reviews || [],
@@ -223,7 +223,7 @@ export default function CounsellingPageBuilder({
     onSubmit(dataToSave);
   };
 
-  const renderEditableElement = (elementType, children, elementData = {}) => {
+  const renderEditableElement = (elementType, clients, elementData = {}) => {
     return (
       <div 
         className={`relative group ${isPreviewMode ? 'hover:ring-2 hover:ring-blue-500 hover:ring-opacity-50' : ''}`}
@@ -273,7 +273,7 @@ export default function CounsellingPageBuilder({
             </div>
             <div>
               <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1 md:mb-2">
-                Hero CTA Text (e.g., "Start Child Anxiety Counseling Online Today")
+                Hero CTA Text (e.g., "Start Client Anxiety Counseling Online Today")
               </label>
               <input
                 type="text"
@@ -812,7 +812,7 @@ export default function CounsellingPageBuilder({
                     type="text"
                     value={formData.seo_title}
                     onChange={(e) => handleInputChange('seo_title', e.target.value)}
-                    placeholder="e.g., Anxiety Counseling for Children - Little Care"
+                    placeholder="e.g., Anxiety Counseling for Clients - HeMatters"
                     maxLength={60}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
@@ -840,7 +840,7 @@ export default function CounsellingPageBuilder({
                     type="text"
                     value={formData.seo_keywords || ''}
                     onChange={(e) => handleInputChange('seo_keywords', e.target.value)}
-                    placeholder="e.g., child anxiety, kids counseling, therapy for children"
+                    placeholder="e.g., client anxiety, kids counseling, therapy for clients"
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <p className="text-xs text-gray-500 mt-1">Main keywords for this page (3-5 recommended)</p>
@@ -953,7 +953,7 @@ export default function CounsellingPageBuilder({
                     type="text"
                     value={formData.schema_service_type || ''}
                     onChange={(e) => handleInputChange('schema_service_type', e.target.value)}
-                    placeholder="e.g., Child Anxiety Counseling, ADHD Therapy"
+                    placeholder="e.g., Client Anxiety Counseling, ADHD Therapy"
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <p className="text-xs text-gray-500 mt-1">Specific service type for schema markup</p>
@@ -1070,7 +1070,7 @@ export default function CounsellingPageBuilder({
                       >
                         <option value="">Select Category</option>
                         <option value="emotional">Emotional & Mental Health</option>
-                        <option value="development">Child Development & Learning</option>
+                        <option value="development">Client Development & Learning</option>
                         <option value="behaviour">Behaviour & Confidence</option>
                         <option value="stress">Stress & Academic Support</option>
                         <option value="trauma">Trauma & Healing</option>

@@ -217,8 +217,8 @@ function AuthCallbackContent() {
               };
               const originToUse = targetOrigin || (typeof window !== 'undefined' ? window.location.origin : '*');
               window.opener?.postMessage(payload, originToUse);
-              if (window.parent && window.parent !== window) {
-                window.parent.postMessage(payload, originToUse);
+              if (window.family && window.family !== window) {
+                window.family.postMessage(payload, originToUse);
               }
             } catch (postMessageError) {
               console.warn('Failed to post auth success message to opener:', postMessageError);
@@ -280,7 +280,7 @@ function AuthCallbackContent() {
         }
       } catch (error) {
         console.error('Auth callback error:', error);
-        const isPopupMode = mode === 'popup' && typeof window !== 'undefined' && (window.opener || window.parent !== window);
+        const isPopupMode = mode === 'popup' && typeof window !== 'undefined' && (window.opener || window.family !== window);
 
         if (isPopupMode) {
           try {
@@ -293,8 +293,8 @@ function AuthCallbackContent() {
               },
               originToUse
             );
-            if (window.parent && window.parent !== window) {
-              window.parent.postMessage(
+            if (window.family && window.family !== window) {
+              window.family.postMessage(
                 {
                   type: 'supabase:auth-result',
                   success: false,

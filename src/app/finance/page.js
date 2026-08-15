@@ -520,237 +520,29 @@ export default function FinanceDashboard() {
         return `${hour12}:${minutes} ${ampm}`;
       };
 
-      // Helper function to get client name properly
-      const getClientName = (session) => {
+      // Prepare excel data
+      const excelData = allSessions.map((session, index) => {
+        let clientName = 'N/A';
         // Check multiple possible locations for client data
         const client = session.client || session.client_data || null;
         if (!client) {
           // Try to get from nested structure
           if (session.client_id && typeof session.client_id === 'object') {
-            return session.client_id.child_name || 
-                   `${session.client_id.first_name || ''} ${session.client_id.last_name || ''}`.trim() || 
+            return `${session.client_id.first_name || ''} ${session.client_id.last_name || ''}`.trim() || 
                    'N/A';
           }
           return 'N/A';
         }
         
-        // Prefer child_name, then first_name + last_name
-        if (client.child_name && client.child_name.trim() !== '' && client.child_name !== 'null') {
-          return client.child_name.trim();
-        }
-        const firstName = client.first_name || '';
-        const lastName = client.last_name || '';
-        const fullName = `${firstName} ${lastName}`.trim();
-        return fullName || 'N/A';
-      };
-
-      // Helper function to get commission status
-      const getCommissionStatus = (session) => {
-        // Check if commission exists and has payment_status
-        const paymentStatus = session.commission_payment_status || session.payment_status || null;
-        if (paymentStatus) {
-          return paymentStatus === 'paid' ? 'Payout' : 'Pending';
-        }
-        // If commission_amount exists but no status, assume pending
-        const commissionAmount = session.commission_amount || session.commission || 0;
-        if (commissionAmount && parseFloat(commissionAmount) > 0) {
-          return 'Pending';
-        }
-        return 'N/A';
-      };
-
-
-      // Comprehensive data analysis - check what's missing
-      if (allSessions.length > 0) {
-        console.log('=== EXPORT DATA ANALYSIS ===');
-        console.log(`Total sessions fetched: ${allSessions.length}`);
-        
-        // Analyze each field
-        const analysis = {
-          sessionsWithClient: 0,
-          sessionsWithClientName: 0,
-          sessionsWithChildName: 0,
-          sessionsWithPsychologist: 0,
-          sessionsWithPsychologistName: 0,
-          sessionsWithCommission: 0,
-          sessionsWithCommissionStatus: 0,
-          sessionsWithDate: 0,
-          sessionsWithTime: 0,
-          sessionsWithAmount: 0,
-          sessionsWithStatus: 0,
-          sessionsWithSessionType: 0,
-          sessionsWithPaymentId: 0,
-          emptyFields: {
-            client: [],
-            psychologist: [],
-            commission: [],
-            date: [],
-            time: [],
-            amount: [],
-            status: [],
-            sessionType: []
+          const firstName = (client.first_name || '').trim();
+          const lastName = (client.last_name || '').trim();
+          const fullName = `${firstName} ${lastName}`.trim();
+          if (fullName && 
+              fullName.toLowerCase() !== 'pending' && 
+              fullName.toLowerCase() !== 'null' &&
+              fullName !== 'undefined') {
+            clientName = fullName;
           }
-        };
-
-        allSessions.forEach((session, index) => {
-          // Client analysis
-          if (session.client) {
-            analysis.sessionsWithClient++;
-            if (session.client.child_name && session.client.child_name.trim() && session.client.child_name !== 'null') {
-              analysis.sessionsWithChildName++;
-            } else if (session.client.first_name || session.client.last_name) {
-              analysis.sessionsWithClientName++;
-            } else {
-              analysis.emptyFields.client.push({ index, sessionId: session.id, client: session.client });
-            }
-          } else {
-            analysis.emptyFields.client.push({ index, sessionId: session.id, reason: 'No client object' });
-          }
-
-          // Psychologist analysis
-          if (session.psychologist) {
-            analysis.sessionsWithPsychologist++;
-            if (session.psychologist.first_name || session.psychologist.last_name) {
-              analysis.sessionsWithPsychologistName++;
-            } else {
-              analysis.emptyFields.psychologist.push({ index, sessionId: session.id, psychologist: session.psychologist });
-            }
-          } else {
-            analysis.emptyFields.psychologist.push({ index, sessionId: session.id, reason: 'No psychologist object' });
-          }
-
-          // Commission analysis
-          if (session.commission_amount && parseFloat(session.commission_amount) > 0) {
-            analysis.sessionsWithCommission++;
-          } else {
-            analysis.emptyFields.commission.push({ 
-              index, 
-              sessionId: session.id, 
-              commission_amount: session.commission_amount,
-              commission_payment_status: session.commission_payment_status,
-              company_revenue: session.company_revenue
-            });
-          }
-
-          if (session.commission_payment_status) {
-            analysis.sessionsWithCommissionStatus++;
-          }
-
-          // Date/Time analysis
-          if (session.session_date || session.scheduled_date) {
-            analysis.sessionsWithDate++;
-          } else {
-            analysis.emptyFields.date.push({ index, sessionId: session.id });
-          }
-
-          if (session.scheduled_time) {
-            analysis.sessionsWithTime++;
-          } else {
-            analysis.emptyFields.time.push({ index, sessionId: session.id });
-          }
-
-          // Amount analysis
-          if (session.amount || session.price) {
-            analysis.sessionsWithAmount++;
-          } else {
-            analysis.emptyFields.amount.push({ index, sessionId: session.id, amount: session.amount, price: session.price });
-          }
-
-          // Status analysis
-          if (session.status) {
-            analysis.sessionsWithStatus++;
-          } else {
-            analysis.emptyFields.status.push({ index, sessionId: session.id });
-          }
-
-          // Session type analysis
-          if (session.session_type) {
-            analysis.sessionsWithSessionType++;
-          } else {
-            analysis.emptyFields.sessionType.push({ index, sessionId: session.id });
-          }
-
-          // Payment ID
-          if (session.payment_id) {
-            analysis.sessionsWithPaymentId++;
-          }
-        });
-
-        console.log('=== FIELD COMPLETENESS ===');
-        console.log(`Client data: ${analysis.sessionsWithClient}/${allSessions.length} (${Math.round(analysis.sessionsWithClient/allSessions.length*100)}%)`);
-        console.log(`  - With child_name: ${analysis.sessionsWithChildName}`);
-        console.log(`  - With first/last name: ${analysis.sessionsWithClientName}`);
-        console.log(`Psychologist data: ${analysis.sessionsWithPsychologist}/${allSessions.length} (${Math.round(analysis.sessionsWithPsychologist/allSessions.length*100)}%)`);
-        console.log(`Commission data: ${analysis.sessionsWithCommission}/${allSessions.length} (${Math.round(analysis.sessionsWithCommission/allSessions.length*100)}%)`);
-        console.log(`Commission status: ${analysis.sessionsWithCommissionStatus}/${allSessions.length}`);
-        console.log(`Date: ${analysis.sessionsWithDate}/${allSessions.length}`);
-        console.log(`Time: ${analysis.sessionsWithTime}/${allSessions.length}`);
-        console.log(`Amount: ${analysis.sessionsWithAmount}/${allSessions.length}`);
-        console.log(`Status: ${analysis.sessionsWithStatus}/${allSessions.length}`);
-        console.log(`Session Type: ${analysis.sessionsWithSessionType}/${allSessions.length}`);
-        console.log(`Payment ID: ${analysis.sessionsWithPaymentId}/${allSessions.length}`);
-
-        // Show sample of empty fields
-        console.log('=== EMPTY FIELD SAMPLES (first 5 of each) ===');
-        Object.keys(analysis.emptyFields).forEach(field => {
-          if (analysis.emptyFields[field].length > 0) {
-            console.log(`${field} empty in ${analysis.emptyFields[field].length} sessions:`, analysis.emptyFields[field].slice(0, 5));
-          }
-        });
-
-        // Show first 3 full session objects for detailed inspection
-        console.log('=== FULL SESSION DATA (first 3) ===');
-        allSessions.slice(0, 3).forEach((s, i) => {
-          console.log(`Session ${i + 1} (ID: ${s.id}):`, JSON.stringify(s, null, 2));
-        });
-      }
-
-      // Validate and prepare data for Excel
-      const excelData = allSessions.map((session, index) => {
-        if (!session) {
-          return {
-            'Session ID': 'N/A',
-            'Date': 'N/A',
-            'Time': 'N/A',
-            'Client Name': 'N/A',
-            'Psychologist': 'N/A',
-            'Session Type': 'N/A',
-            'Status': 'N/A',
-            'Amount (₹)': '0.00',
-            'Commission (₹)': '0.00',
-            'Commission Status': 'N/A',
-            'Company Revenue (₹)': '0.00',
-            'Net Company Revenue (₹)': '0.00',
-            'Payment ID': 'N/A'
-          };
-        }
-
-        // Get client name with comprehensive fallback
-        let clientName = 'N/A';
-        const client = session.client || null;
-        if (client) {
-          // Check child_name first (for child clients)
-          if (client.child_name && 
-              typeof client.child_name === 'string' && 
-              client.child_name.trim() !== '' && 
-              client.child_name.toLowerCase() !== 'null' && 
-              client.child_name.toLowerCase() !== 'pending' &&
-              client.child_name !== 'undefined') {
-            clientName = client.child_name.trim();
-          } 
-          // Fallback to first_name + last_name
-          else {
-            const firstName = (client.first_name || '').trim();
-            const lastName = (client.last_name || '').trim();
-            const fullName = `${firstName} ${lastName}`.trim();
-            if (fullName && 
-                fullName.toLowerCase() !== 'pending' && 
-                fullName.toLowerCase() !== 'null' &&
-                fullName !== 'undefined') {
-              clientName = fullName;
-            }
-          }
-        }
 
         // Get psychologist name
         let psychologistName = 'N/A';

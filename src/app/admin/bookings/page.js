@@ -1373,22 +1373,8 @@ export default function BookingsPage() {
                         {normRel(selectedSession.client)?.phone_number || 'Not provided'}
                       </div>
                     </div>
-                    {normRel(selectedSession.client)?.child_name && (
-                      <div>
-                        <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">Child Name</p>
-                        <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900">
-                          {normRel(selectedSession.client).child_name}
-                        </div>
-                      </div>
-                    )}
-                    {normRel(selectedSession.client)?.child_age != null && (
-                      <div>
-                        <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">Child Age</p>
-                        <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900">
-                          {normRel(selectedSession.client).child_age} years
-                        </div>
-                      </div>
-                    )}
+                    
+                    
                   </div>
                 </div>
 

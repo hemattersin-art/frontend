@@ -8,9 +8,9 @@ export default function AnxietyTestimonials() {
   const autoPlayRef = useRef(null);
   
   const photos = [
-    { src: "/thumb1.jpg", alt: "Smiling parent and child" },
+    { src: "/thumb1.jpg", alt: "Smiling family and client" },
     { src: "/thumb2.jpg", alt: "Family smiling" },
-    { src: "/thumb3.jpg", alt: "Happy child" },
+    { src: "/thumb3.jpg", alt: "Happy client" },
     { src: "/thumb4.jpg", alt: "Family moment" },
     { src: "/kids.png", alt: "Happy family" }
   ];
@@ -103,15 +103,15 @@ export default function AnxietyTestimonials() {
           <div className="h-[640px] rounded-[10px] overflow-hidden flex flex-col p-1 gap-3">
             <div className="rounded-[10px] bg-[#E6F5EC] border border-gray-200 p-4" style={{height: '314px'}}>
               <p className="text-[15px] leading-relaxed text-gray-900">
-                "My 9-year-old struggled with anxiety, and I felt helpless. The online counseling gave him tools to feel safe, and I finally felt supported as a parent too."
+                "My 9-year-old struggled with anxiety, and I felt helpless. The online counseling gave him tools to feel safe, and I finally felt supported as a family too."
               </p>
-              <div className="mt-3 text-xs text-gray-600 font-medium">Priya, Parent of a 9-year-old</div>
+              <div className="mt-3 text-xs text-gray-600 font-medium">Priya, Family of a 9-year-old</div>
             </div>
             <div className="rounded-[10px] bg-[#ECEBFF] border border-gray-200 p-4" style={{height: '314px'}}>
               <p className="text-[15px] leading-relaxed text-gray-900">
                 "We were unsure about online sessions, but they worked wonders. My daughter now looks forward to her therapy, and I've learned how to support her anxiety better."
               </p>
-              <div className="mt-3 text-xs text-gray-600 font-medium">Rahul, Parent of an 8-year-old</div>
+              <div className="mt-3 text-xs text-gray-600 font-medium">Rahul, Family of an 8-year-old</div>
             </div>
           </div>
 
@@ -154,7 +154,7 @@ export default function AnxietyTestimonials() {
               <p className="text-[13px] leading-snug text-gray-900">
                 "The strategies we learned help both at school and home. My daughter feels heard, and I feel confident in how to support her."
               </p>
-              <div className="mt-2 text-[11px] text-gray-600 font-medium">Meera, Parent of a 10-year-old</div>
+              <div className="mt-2 text-[11px] text-gray-600 font-medium">Meera, Family of a 10-year-old</div>
             </div>
           </div>
         </div>

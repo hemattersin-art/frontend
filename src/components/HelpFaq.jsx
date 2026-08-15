@@ -8,16 +8,16 @@ const DATA = [
     title: "Getting started",
     items: [
       {
-        q: "How do I know if my child needs counseling?",
-        a: "Look out for changes in behavior, emotions, or daily routines—like sadness, anxiety, anger, withdrawal, or school struggles. A child psychologist can help you understand what your child is experiencing and whether child counseling may support them.",
+        q: "How do I know if my client needs counseling?",
+        a: "Look out for changes in behavior, emotions, or daily routines—like sadness, anxiety, anger, withdrawal, or school struggles. A psychologist can help you understand what your client is experiencing and whether client counseling may support them.",
       },
       {
         q: "Are your sessions online or in-person?",
-        a: "Our sessions are fully online, making it easy for your child to get support from a qualified child psychologist right from home.",
+        a: "Our sessions are fully online, making it easy for your client to get support from a qualified psychologist right from home.",
       },
       {
         q: "How long is a counseling session?",
-        a: "Each session lasts 50–60 minutes, giving your child enough time to feel safe, open up, and receive meaningful support.",
+        a: "Each session lasts 50–60 minutes, giving your client enough time to feel safe, open up, and receive meaningful support.",
       },
     ],
   },
@@ -26,15 +26,15 @@ const DATA = [
     items: [
       {
         q: "What kind of assessments do you offer?",
-        a: "We offer emotional, intelligence, projective, ADHD and behavioral assessments to understand your child's strengths, challenges, and needs.",
+        a: "We offer emotional, intelligence, projective, ADHD and behavioral assessments to understand your client's strengths, challenges, and needs.",
       },
       {
-        q: "Will I be involved in my child's therapy?",
-        a: "Absolutely. Parents play a key role in a child’s progress. We keep you updated, share insights, and offer parenting counseling strategies so you can support your child at home with confidence.",
+        q: "Will I be involved in my client's therapy?",
+        a: "Absolutely. Families play a key role in a client’s progress. We keep you updated, share insights, and offer parenting counseling strategies so you can support your client at home with confidence.",
       },
       {
         q: "Is therapy confidential?",
-        a: "Yes. Your child’s privacy is deeply valued. We share updates with parents only in supportive, meaningful ways that respect confidentiality and your child’s comfort.",
+        a: "Yes. Your client’s privacy is deeply valued. We share updates with families only in supportive, meaningful ways that respect confidentiality and your client’s comfort.",
       },
     ],
   },
@@ -104,7 +104,7 @@ export default function HelpFaq({ cmsData = null }) {
           .faq-section:not(:first-child) {
             margin-top: 0.5rem !important;
           }
-          /* Ensure parent container aligns content to left */
+          /* Ensure family container aligns content to left */
           .help-faq-left-column {
             align-items: flex-start !important;
           }
@@ -127,7 +127,7 @@ export default function HelpFaq({ cmsData = null }) {
             margin-inline-start: 0 !important;
             padding-inline-start: 0 !important;
           }
-          /* Compensate for parent's ml-2 (8px) and px-2 (8px) to align with text */
+          /* Compensate for family's ml-2 (8px) and px-2 (8px) to align with text */
           @media (max-width: 767px) {
             .help-faq-left-column .help-faq-image-container {
               margin-left: -16px !important; /* Pull back to match text alignment (ml-2 + px-2 = 16px) */
@@ -200,7 +200,7 @@ export default function HelpFaq({ cmsData = null }) {
                      <div className="relative mt-4 md:mt-6 max-w-[280px] md:w-[320px] md:mx-0 h-[160px] md:h-[240px] overflow-hidden rounded-2xl help-faq-image-container">
             <Image
               src={leftImageUrl}
-              alt="Happy family and children illustration for FAQ section"
+              alt="Happy family and clients illustration for FAQ section"
               fill
               className="object-contain"
               sizes="(min-width: 1024px) 40vw, 100vw"

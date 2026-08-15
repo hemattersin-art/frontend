@@ -89,7 +89,7 @@ export default function CreateEventPageCmsPage() {
               if (!seoDescriptionEdited) {
                 setSeoDescription(
                   nextTitle
-                    ? `Join ${nextTitle} on Little Care. Workshop details, schedule, and registration.`
+                    ? `Join ${nextTitle} on HeMatters. Workshop details, schedule, and registration.`
                     : ""
                 );
               }

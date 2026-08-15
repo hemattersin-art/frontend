@@ -23,7 +23,7 @@ export const SocketProvider = ({ children }) => {
 
   return (
     <SocketContext.Provider value={value}>
-      {children}
+      { children }
     </SocketContext.Provider>
   );
 };

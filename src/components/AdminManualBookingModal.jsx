@@ -51,8 +51,6 @@ export default function AdminManualBookingModal({
     last_name: '',
     phone_number: '',
     country_code: '+91',
-    child_name: '',
-    child_age: '',
     password: '' // Optional: client login password. If empty, a random one is generated.
   });
   const [showNewClientPassword, setShowNewClientPassword] = useState(false);
@@ -143,8 +141,6 @@ export default function AdminManualBookingModal({
       last_name: '',
       phone_number: '',
       country_code: '+91',
-      child_name: '',
-      child_age: '',
       password: ''
     });
     setPsychologistId('');
@@ -446,7 +442,7 @@ export default function AdminManualBookingModal({
     // If creating a new client (manual booking only), create it first
     if (!recordOnly && isNewClient) {
       // Validate new client data - only email, first_name, and phone_number are required
-      // last_name, child_name, and child_age are optional
+      // last_name is optional
       if (!newClientData.email || !newClientData.first_name || !newClientData.phone_number) {
         setError('Please fill in all required client details: Email, First Name, and Phone Number');
         isSubmittingRef.current = false;
@@ -459,16 +455,6 @@ export default function AdminManualBookingModal({
         setError('Please enter a valid email address');
         isSubmittingRef.current = false;
         return;
-      }
-
-      // Validate child age only if provided
-      if (newClientData.child_age && newClientData.child_age.trim() !== '') {
-      const childAge = parseInt(newClientData.child_age);
-      if (isNaN(childAge) || childAge < 1 || childAge > 18) {
-        setError('Child age must be between 1 and 18');
-        isSubmittingRef.current = false;
-        return;
-        }
       }
 
       // If admin entered a password, validate it (policy must be met for client login)
@@ -495,9 +481,7 @@ export default function AdminManualBookingModal({
           password: passwordToUse, // Admin-set or auto-generated client login password
           first_name: newClientData.first_name,
           last_name: newClientData.last_name || '', // Optional
-          phone_number: fullPhoneNumber,
-          child_name: newClientData.child_name || null, // Optional
-          child_age: newClientData.child_age && newClientData.child_age.trim() !== '' ? parseInt(newClientData.child_age) : null // Optional
+          phone_number: fullPhoneNumber
         });
 
         console.log('🔍 Client creation response:', JSON.stringify(clientResponse, null, 2));
@@ -726,9 +710,7 @@ export default function AdminManualBookingModal({
                         last_name: '',
                         phone_number: '',
                         country_code: '+91',
-                        child_name: '',
-                        child_age: ''
-                      });
+                        });
                     }}
                     className="text-sm text-[#3f2e73] hover:text-[#1d1733] font-medium"
                   >
@@ -854,35 +836,10 @@ export default function AdminManualBookingModal({
                       </div>
                     </div>
 
-                    {/* Child Name */}
-                    <div>
-                      <label className="block text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">
-                        Child Name
-                      </label>
-                      <input
-                        type="text"
-                        value={newClientData.child_name}
-                        onChange={(e) => handleNewClientInputChange('child_name', e.target.value)}
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#3f2e73]/20 focus:border-[#3f2e73] text-sm"
-                        placeholder="Child's name (optional)"
-                      />
-                    </div>
+                    {/* Client Name */}
+                    
 
-                    {/* Child Age */}
-                    <div>
-                      <label className="block text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">
-                        Child Age
-                      </label>
-                      <input
-                        type="number"
-                        value={newClientData.child_age}
-                        onChange={(e) => handleNewClientInputChange('child_age', e.target.value)}
-                        min="1"
-                        max="18"
-                        className="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-[#3f2e73]/20 focus:border-[#3f2e73] text-sm"
-                        placeholder="Age 1-18 (optional)"
-                      />
-                    </div>
+
 
                     {/* Client login password (optional) */}
                     <div className="md:col-span-2">
@@ -935,7 +892,7 @@ export default function AdminManualBookingModal({
                     <option value="">Select a client</option>
                     {filteredClients.map(client => (
                       <option key={client.id} value={client.id}>
-                        {client.first_name || ''} {client.last_name || ''} {client.child_name ? `(Child: ${client.child_name})` : ''} {client.email ? `(${client.email})` : ''}
+                        {client.first_name || ''} {client.last_name || ''} {client.email ? `(${client.email})` : ''}
                       </option>
                     ))}
                   </select>

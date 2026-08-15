@@ -16,47 +16,47 @@ import { TrendingUp } from 'lucide-react';
 
 // Metadata configuration
 const pageMetadata = {
-  title: 'Child Psychology Services & Online Counseling | Little Care',
-  description: 'Discover professional child psychology services and online counseling for children and families. Expert child psychologists help with anxiety, behavior, ADHD, and emotional support. Book a free assessment today.',
+  title: 'Client Psychology Services & Online Counseling | HeMatters',
+  description: 'Discover professional client psychology services and online counseling for clients and families. Expert psychologists help with anxiety, behavior, ADHD, and emotional support. Book a free assessment today.',
   keywords: [
-    'child psychologist',
-    'online child counseling',
-    'child therapy',
-    'child mental health',
-    'child psychologist near me',
+    'psychologist',
+    'online client counseling',
+    'client therapy',
+    'client mental health',
+    'psychologist near me',
     'online therapy for kids',
-    'child anxiety counseling',
-    'ADHD counseling for children',
-    'child behavior therapy',
+    'client anxiety counseling',
+    'ADHD counseling for clients',
+    'client behavior therapy',
     'family counseling',
     'teen counseling',
     'adolescent therapy',
-    'child psychology services',
+    'client psychology services',
     'pediatric psychology',
-    'child development counseling'
+    'client development counseling'
   ],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: 'https://www.little.care/ads',
-    siteName: 'Little Care',
-    title: 'Child Psychology Services & Online Counseling | Little Care',
-    description: 'Discover professional child psychology services and online counseling for children and families. Expert child psychologists help with anxiety, behavior, ADHD, and emotional support.',
+    siteName: 'HeMatters',
+    title: 'Client Psychology Services & Online Counseling | HeMatters',
+    description: 'Discover professional client psychology services and online counseling for clients and families. Expert psychologists help with anxiety, behavior, ADHD, and emotional support.',
     images: [
       {
         url: 'https://www.little.care/favicon.png',
         width: 1200,
         height: 630,
-        alt: 'Little Care logo',
+        alt: 'HeMatters logo',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Child Psychology Services & Online Counseling | Little Care',
-    description: 'Discover professional child psychology services and online counseling for children and families. Expert child psychologists help with anxiety, behavior, ADHD, and emotional support.',
+    title: 'Client Psychology Services & Online Counseling | HeMatters',
+    description: 'Discover professional client psychology services and online counseling for clients and families. Expert psychologists help with anxiety, behavior, ADHD, and emotional support.',
     images: ['https://www.little.care/favicon.png'],
-    creator: '@littlecare',
+    creator: '@hematters',
   },
   alternates: {
     canonical: 'https://www.little.care/ads',
@@ -67,8 +67,8 @@ const pageMetadata = {
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'MedicalBusiness',
-  name: 'Little Care - Child Psychology Services',
-  description: 'Professional child psychology services and online counseling for children and families. Expert child psychologists providing therapy for anxiety, behavior, ADHD, and emotional support.',
+  name: 'HeMatters - Client Psychology Services',
+  description: 'Professional client psychology services and online counseling for clients and families. Expert psychologists providing therapy for anxiety, behavior, ADHD, and emotional support.',
   url: 'https://www.little.care',
   logo: 'https://www.little.care/mainlogo.webp',
   image: 'https://www.little.care/mainlogo.webp',
@@ -83,9 +83,9 @@ const structuredData = {
     name: 'India',
   },
   serviceType: [
-    'Child Psychology',
+    'Client Psychology',
     'Online Counseling',
-    'Child Therapy',
+    'Client Therapy',
     'Family Counseling',
     'ADHD Counseling',
     'Anxiety Therapy',
@@ -102,17 +102,17 @@ const structuredData = {
 const serviceStructuredData = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  serviceType: 'Child Psychology Services',
+  serviceType: 'Client Psychology Services',
   provider: {
     '@type': 'Organization',
-    name: 'Little Care',
+    name: 'HeMatters',
     url: 'https://www.little.care',
   },
   areaServed: {
     '@type': 'Country',
     name: 'India',
   },
-  description: 'Professional child psychology services including online counseling, therapy for anxiety, ADHD, behavior issues, and family counseling.',
+  description: 'Professional client psychology services including online counseling, therapy for anxiety, ADHD, behavior issues, and family counseling.',
   offers: {
     '@type': 'Offer',
     priceCurrency: 'INR',
@@ -133,7 +133,7 @@ const breadcrumbStructuredData = {
     {
       '@type': 'ListItem',
       position: 2,
-      name: 'Child Psychology Services',
+      name: 'Client Psychology Services',
       item: 'https://www.little.care/ads',
     },
   ],
@@ -142,40 +142,40 @@ const breadcrumbStructuredData = {
 // FAQ Data
 const FAQ_DATA = [
   {
-    question: 'What is Little Care?',
-    answer: 'Little Care is an online child counseling platform that supports children and parents through therapy, assessments, and emotional wellness sessions — all from the comfort of your home.'
+    question: 'What is HeMatters?',
+    answer: 'HeMatters is an online client counseling platform that supports clients and families through therapy, assessments, and emotional wellness sessions — all from the comfort of your home.'
   },
   {
-    question: 'Who are the therapists at Little Care?',
-    answer: 'Our team includes consultant psychologists, clinical psychologists, and child therapists with experience in child behaviour, emotional regulation, and developmental support.'
+    question: 'Who are the therapists at HeMatters?',
+    answer: 'Our team includes consultant psychologists, clinical psychologists, and client therapists with experience in client behaviour, emotional regulation, and developmental support.'
   },
   {
     question: 'What age group do you work with?',
-    answer: 'We primarily work with children aged 4 to 16 years, depending on their emotional and developmental needs.'
+    answer: 'We primarily work with clients aged 4 to 16 years, depending on their emotional and developmental needs.'
   },
   {
-    question: 'How does online child counseling work?',
+    question: 'How does online client counseling work?',
     answer: 'Sessions take place over Google Meet, designed to be interactive and child-friendly using games, stories, and visual tools to make therapy engaging and comfortable.'
   },
   {
-    question: 'How do I know which service is right for my child?',
-    answer: "If you're unsure where to begin, you can book a free 20-minute consultation with our consultant psychologist. They'll help you understand your child's needs and recommend the best next step."
+    question: 'How do I know which service is right for my client?',
+    answer: "If you're unsure where to begin, you can book a free 20-minute consultation with our consultant psychologist. They'll help you understand your client's needs and recommend the best next step."
   },
   {
-    question: 'Are parent sessions included?',
-    answer: 'Yes. Parent sessions are an important part of our process. They help us understand the child better and guide parents on how to support progress at home.'
+    question: 'Are family sessions included?',
+    answer: 'Yes. Family sessions are an important part of our process. They help us understand the client better and guide families on how to support progress at home.'
   },
   {
-    question: 'How many sessions does my child need?',
-    answer: 'Every child is unique. The number of sessions depends on the concern and progress.'
+    question: 'How many sessions does my client need?',
+    answer: 'Every client is unique. The number of sessions depends on the concern and progress.'
   },
   {
     question: 'Is everything discussed confidential?',
     answer: 'Absolutely. We maintain strict confidentiality and privacy for all our clients, in line with ethical standards of psychological practice.'
   },
   {
-    question: 'What if my child doesn\'t open up online?',
-    answer: 'Our therapists are trained to build comfort and trust through playful, engaging methods. Most children adapt quickly once they feel understood.'
+    question: 'What if my client doesn\'t open up online?',
+    answer: 'Our therapists are trained to build comfort and trust through playful, engaging methods. Most clients adapt quickly once they feel understood.'
   },
   {
     question: 'How do I book a session?',
@@ -312,9 +312,9 @@ export default function AdsLandingPage() {
     {
       id: 1,
       tags: ["Counseling", "Emotions"],
-      title: "Child\nCounseling",
+      title: "Client\nCounseling",
       description: "A safe space for your kids to express & grow.",
-      image: "/Child Counseling.webp",
+      image: "/Client Counseling.webp",
       gradient: "from-[#DEEFDC] to-white",
       tagColors: {
         primary: "bg-white text-black",
@@ -325,9 +325,9 @@ export default function AdsLandingPage() {
     {
       id: 2,
       tags: ["Assessments", "Tests"],
-      title: "Child\nAssessment", 
-      description: "Find your child's needs & strengths to grow.",
-      image: "/Child Assessment.webp",
+      title: "Client\nAssessment", 
+      description: "Find your client's needs & strengths to grow.",
+      image: "/Client Assessment.webp",
       gradient: "from-[#f1e7f9] to-white",
       tagColors: {
         primary: "bg-white text-black",
@@ -337,7 +337,7 @@ export default function AdsLandingPage() {
     },
     {
       id: 3,
-      tags: ["Parents", "Workshops"],
+      tags: ["Families", "Workshops"],
       title: "Better\nParenting",
       description: "Learn, Connect & Build a wonderful home.", 
       image: "/Better parenting.webp",
@@ -1225,10 +1225,10 @@ export default function AdsLandingPage() {
                   </div>
                   
                   <h1 className="hero-title mt-4 text-4xl md:text-5xl lg:text-6xl font-medium break-words" style={{ color: '#2C1A4A', fontWeight: 600}}>
-                    Trusted by 840+ parents becoming family again.
+                    Trusted by 840+ families becoming family again.
                   </h1>
                   <p className="hero-description p1 mt-3 md:mt-3 text-base md:text-lg">
-                     Little care is led by Koott, helping parents who love deeply but struggle to connect, express and feel understood.
+                     Little care is led by Koott, helping families who love deeply but struggle to connect, express and feel understood.
                   </p>
                   <div className="hero-buttons mt-6 md:mt-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-6 sm:justify-start">
                     <style dangerouslySetInnerHTML={{__html: `
@@ -1272,7 +1272,7 @@ export default function AdsLandingPage() {
                           )}
                           <span style={{ color: '#3f2e73', marginLeft: '-2px' }}>+</span>
                         </span>
-                        {' '}parents Today, book yours.
+                        {' '}families Today, book yours.
                       </p>
                     </div>
                   </div>
@@ -1283,7 +1283,7 @@ export default function AdsLandingPage() {
                   <div className="relative w-full hero-image-box overflow-hidden flex items-end" style={{ minHeight: 'auto', border: 'none', outline: 'none', boxShadow: 'none' }}>
                     <Image
                       src="/hee.webp"
-                      alt="Hero illustration of a child with a parent during online counseling"
+                      alt="Hero illustration of a client with a family during online counseling"
                       fill
                       className="hero-mobile-image object-bottom w-full h-full"
                       sizes="100vw"
@@ -1299,7 +1299,7 @@ export default function AdsLandingPage() {
                   <div className="hero-image-box absolute inset-0 flex items-end justify-center" style={{ border: 'none', outline: 'none', boxShadow: 'none' }}>
                     <Image
                       src="/hee.webp"
-                      alt="Hero illustration showing Little Care's child counseling and parent support"
+                      alt="Hero illustration showing HeMatters's client counseling and family support"
                       fill
                       className="object-contain object-bottom"
                       sizes="55vw"
@@ -1517,7 +1517,7 @@ export default function AdsLandingPage() {
               <div className="text-center md:text-left mb-8 md:mb-6 max-w-4xl mx-auto px-4" style={{ marginTop: '2rem' }}>
                 <p className="p1 text-base md:text-lg mb-2">Still confused?</p>
                   <h2 className="choose-options-heading text-base md:text-xl lg:text-2xl font-semibold" style={{ fontSize: '24px', fontWeight: 600, lineHeight: '1.1' }}>
-                    Together, lets choose the right care for your child{'\n'}to get started
+                    Together, lets choose the right care for your client{'\n'}to get started
                   </h2>
               </div>
 
@@ -1574,7 +1574,7 @@ export default function AdsLandingPage() {
                         fill
                         className={`${card.imageClass ? `${card.imageClass.replace('object-[50%_100%]', 'object-center')}` : "object-cover object-center md:object-[50%_100%]"}`}
                         sizes="(max-width: 768px) 100vw, 33vw"
-                        priority={card.image === "/Child Assessment.webp"}
+                        priority={card.image === "/Client Assessment.webp"}
                       />
                       
                       {/* Read More Button */}
@@ -1615,10 +1615,10 @@ export default function AdsLandingPage() {
           <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-2 md:px-3 lg:px-3">
               <div className="text-center mb-6 md:mb-8 px-2">
                 <p className="text-sm sm:text-base text-gray-600 mb-2 md:mb-3 max-w-2xl mx-auto psychologists-description">
-                  Trusted, Certified child psychologists{'\n'}trained for online sessions.
+                  Trusted, Certified psychologists{'\n'}trained for online sessions.
                 </p>
                 <h2 className="psychologists-heading text-base md:text-xl lg:text-2xl font-semibold text-gray-900" style={{ fontSize: '24px', fontWeight: 600, lineHeight: '1.1' }}>
-                  Connect with qualified{'\n'}child psychologists
+                  Connect with qualified{'\n'}psychologists
                 </h2>
               </div>
             
@@ -1650,7 +1650,7 @@ export default function AdsLandingPage() {
                         imageSrc = '/doug.png';
                       } else if (nameLower.includes('ashley') || nameLower.includes('ash') || nameLower.includes('sarah')) {
                         imageSrc = '/mainlogo.webp';
-                      } else if (nameLower.includes('child') || nameLower.includes('teen') || nameLower.includes('liana')) {
+                      } else if (nameLower.includes('client') || nameLower.includes('teen') || nameLower.includes('liana')) {
                         imageSrc = '/kids.png';
                       } else {
                         imageSrc = '/mainlogo.webp';
@@ -1675,7 +1675,7 @@ export default function AdsLandingPage() {
                           {imageSrc && (
                             <img
                               src={imageSrc}
-                              alt={`${name} - Child psychologist profile photo`}
+                              alt={`${name} - psychologist profile photo`}
                               className="doctor-card-image"
                               width={400}
                               height={500}
@@ -1721,7 +1721,7 @@ export default function AdsLandingPage() {
                               if (nameLower.includes('irene') || nameLower.includes('marium') || 
                                   nameLower.includes('doug') || nameLower.includes('douglas') || 
                                   nameLower.includes('ashley') || nameLower.includes('ash') || 
-                                  nameLower.includes('child') || nameLower.includes('teen') ||
+                                  nameLower.includes('client') || nameLower.includes('teen') ||
                                   nameLower.includes('sarah') || nameLower.includes('liana')) return 'none';
                               return 'flex';
                             })(),
@@ -2036,7 +2036,7 @@ export default function AdsLandingPage() {
               }
             `}} />
             <VideosShowcase cmsData={{ 
-            videosHeading: "Follow our journey\nto see how we help children and families.",
+            videosHeading: "Follow our journey\nto see how we help clients and families.",
             videos: videos.map(video => ({
               url: video.url || video.src,
               src: video.url || video.src,
@@ -2129,12 +2129,12 @@ export default function AdsLandingPage() {
               <div className="reviews-marquee">
                 {(() => {
                   const reviews = [
-                    { name: "Priya Menon", rating: 5, text: "Little Care has been a lifesaver for our family. The online sessions are convenient and our child feels comfortable talking to the psychologist. Highly recommend!" },
-                    { name: "Rajesh Nair", rating: 4.5, text: "The free assessment helped us understand our child's needs better. The psychologist was patient, understanding, and provided excellent guidance. Thank you Little Care!" },
-                    { name: "Anitha Pillai", rating: 4, text: "Professional service, easy booking, and great results. Our child's anxiety has improved significantly since starting sessions. The online format works perfectly for us." },
-                    { name: "Suresh Kumar", rating: 5, text: "Excellent support for our child. The therapists are compassionate and understanding. We've seen remarkable progress in just a few sessions." },
-                    { name: "Lakshmi Nair", rating: 4.5, text: "Little Care made it so easy to get help for our daughter. The booking process is simple and the sessions are very effective. Highly satisfied!" },
-                    { name: "Vijay Menon", rating: 5, text: "The best decision we made for our child's mental health. The psychologists are professional and our child looks forward to the sessions." }
+                    { name: "Priya Menon", rating: 5, text: "HeMatters has been a lifesaver for our family. The online sessions are convenient and our client feels comfortable talking to the psychologist. Highly recommend!" },
+                    { name: "Rajesh Nair", rating: 4.5, text: "The free assessment helped us understand our client's needs better. The psychologist was patient, understanding, and provided excellent guidance. Thank you HeMatters!" },
+                    { name: "Anitha Pillai", rating: 4, text: "Professional service, easy booking, and great results. Our client's anxiety has improved significantly since starting sessions. The online format works perfectly for us." },
+                    { name: "Suresh Kumar", rating: 5, text: "Excellent support for our client. The therapists are compassionate and understanding. We've seen remarkable progress in just a few sessions." },
+                    { name: "Lakshmi Nair", rating: 4.5, text: "HeMatters made it so easy to get help for our daughter. The booking process is simple and the sessions are very effective. Highly satisfied!" },
+                    { name: "Vijay Menon", rating: 5, text: "The best decision we made for our client's mental health. The psychologists are professional and our client looks forward to the sessions." }
                   ];
                   const loopReviews = [...reviews, ...reviews, ...reviews];
                   return loopReviews.map((review, idx) => {

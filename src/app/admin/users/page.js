@@ -292,7 +292,6 @@ export default function UsersPage() {
                        (user.profile?.first_name && user.profile?.last_name 
                         ? `${user.profile.first_name} ${user.profile.last_name}`.trim()
                         : user.profile?.first_name || 
-                          user.profile?.child_name || 
                           user.email?.split('@')[0] || 
                           'No Name')}
                     </div>
@@ -496,7 +495,6 @@ export default function UsersPage() {
                      (selectedUser.profile?.first_name && selectedUser.profile?.last_name
                        ? `${selectedUser.profile.first_name} ${selectedUser.profile.last_name}`.trim()
                        : selectedUser.profile?.first_name ||
-                         selectedUser.profile?.child_name ||
                          selectedUser.email?.split('@')[0] ||
                          'User Profile')}
                   </div>
@@ -543,28 +541,8 @@ export default function UsersPage() {
                 </div>
               </div>
 
-              {/* Child Information (for clients) */}
-              {selectedUser.role === 'client' && (selectedUser.profile?.child_name || selectedUser.profile?.child_age) && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-4">
-                  <div className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-3" role="heading" aria-level={2}>
-                    Child Information
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Child Name</label>
-                      <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800">
-                        {selectedUser.profile?.child_name || 'Not provided'}
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Child Age</label>
-                      <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800">
-                        {selectedUser.profile?.child_age ? `${selectedUser.profile.child_age} years old` : 'Not provided'}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
+              {/* Client Information (for clients) */}
+              
 
               {/* Account Information */}
               {selectedUser.created_at && (

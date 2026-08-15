@@ -615,7 +615,7 @@ const Guide = () => {
           if (name.includes('irene') || name.includes('marium') || 
               name.includes('doug') || name.includes('douglas') || 
               name.includes('ashley') || name.includes('ash') || 
-              name.includes('sarah') || name.includes('child') || 
+              name.includes('sarah') || name.includes('client') || 
               name.includes('teen') || name.includes('liana')) {
             return true;
           }
@@ -649,7 +649,7 @@ const Guide = () => {
   }, [doctors.length]);
 
   // Prefetch a few psychologists by API order + observe ALL cards by DOM order.
-  // IMPORTANT: DOM order is [all child specialists…][all better parenting…], while `doctors` is flat API order.
+  // IMPORTANT: DOM order is [all client specialists…][all better parenting…], while `doctors` is flat API order.
   // Old logic skipped observing the first 4 DOM nodes but only prefetched `doctors.slice(0,4)` — psychologists
   // who appeared in the first 4 *cards* but not in the first 4 *API rows* never got a fetch (stuck on "No availability").
   useEffect(() => {
@@ -808,7 +808,7 @@ const Guide = () => {
 
   const psychologistSections = useMemo(
     () => [
-      { key: 'child_specialist', title: 'Child specialist', list: childSpecialistDoctors },
+      { key: 'specialist', title: 'Client specialist', list: childSpecialistDoctors },
       { key: 'better_parenting', title: 'Better parenting', list: betterParentingDoctors },
     ],
     [childSpecialistDoctors, betterParentingDoctors]
@@ -884,10 +884,10 @@ const Guide = () => {
       
       <section className="psychologists-hero-section" style={{ width: "100vw", minHeight: "100vh", background: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", paddingTop: "8rem", paddingBottom: "4rem" }}>
         <h2 className="psychologists-main-heading text-center max-w-[900px] mb-4 md:mb-9 text-[#1a1a1a] font-semibold mt-4 text-xl md:text-2xl lg:text-3xl px-4">
-          Child Psychologists Helping Children Grow Emotionally and Confidently
+          Psychologists Helping Clients Grow Emotionally and Confidently
         </h2>
         <p className="psychologists-description text-sm md:text-base lg:text-lg text-center max-w-[600px] font-medium px-4 mb-6 md:mb-9" style={{ color: "#444" }}>
-          Our child psychologists provide gentle, evidence-based child and parenting counselling to feel understood, emotionally safe, and supported through every stage of growth.
+          Our psychologists provide gentle, evidence-based client and parenting counselling to feel understood, emotionally safe, and supported through every stage of growth.
         </p>
         
         
@@ -1323,7 +1323,7 @@ const Guide = () => {
                       fontSize: 'clamp(1rem, 2.5vw, 1.25rem)',
                       fontWeight: 600,
                       color: '#3f2e73',
-                      marginTop: section.key === 'child_specialist' ? '0.25rem' : '2.25rem',
+                      marginTop: section.key === 'specialist' ? '0.25rem' : '2.25rem',
                       marginBottom: '0.75rem',
                       paddingLeft: 'clamp(1rem, 2vw, 2rem)',
                       paddingRight: 'clamp(1rem, 2vw, 2rem)',
@@ -1373,7 +1373,7 @@ const Guide = () => {
                         imageSrc = '/doug.png';
                       } else if (name.includes('ashley') || name.includes('ash') || name.includes('sarah')) {
                         imageSrc = '/mainlogo.webp';
-                      } else if (name.includes('child') || name.includes('teen') || name.includes('liana')) {
+                      } else if (name.includes('client') || name.includes('teen') || name.includes('liana')) {
                         imageSrc = '/kids.png';
                       }
                     }
@@ -1390,7 +1390,7 @@ const Guide = () => {
                         <img
                           key={`img-${doc.id || idx}`}
                           src={imageSrc}
-                          alt={`${doc.name || doc.first_name} - Child psychologist profile photo`}
+                          alt={`${doc.name || doc.first_name} - psychologist profile photo`}
                           className="doctor-card-image"
                           width={400}
                           height={500}
@@ -1450,7 +1450,7 @@ const Guide = () => {
                         if (name.includes('irene') || name.includes('marium') || 
                             name.includes('doug') || name.includes('douglas') || 
                             name.includes('ashley') || name.includes('ash') || 
-                            name.includes('child') || name.includes('teen') ||
+                            name.includes('client') || name.includes('teen') ||
                             name.includes('sarah') || name.includes('liana')) return 'none';
                         return 'flex';
                       })(),
@@ -2191,7 +2191,7 @@ const Guide = () => {
                 {doctors[selected]?.cover_image_url ? (
                   <img
                     src={normalizeImageUrl(doctors[selected].cover_image_url)}
-                    alt={`${doctors[selected]?.name || doctors[selected]?.first_name} - Child psychologist profile photo`}
+                    alt={`${doctors[selected]?.name || doctors[selected]?.first_name} - psychologist profile photo`}
                     className="doctor-modal-img"
                     style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center", borderRadius: "10px", transform: "none" }}
                     onError={(e) => {

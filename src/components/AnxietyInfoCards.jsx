@@ -16,16 +16,16 @@ export default function AnxietyInfoCards() {
       icon: "clipboard",
       iconColor: "green",
       title:
-        "Depression → How to Talk to Your Child About Sadness and Mental Health",
+        "Depression → How to Talk to Your Client About Sadness and Mental Health",
       description:
-        "Gentle ways to start conversations about feelings and support your child's wellbeing.",
+        "Gentle ways to start conversations about feelings and support your client's wellbeing.",
       cta: "Read guide",
     },
     {
       icon: "handshake",
       iconColor: "orange",
       title:
-        "Behavioural Issues → Understanding What's Behind Your Child's Anger and Tantrums",
+        "Behavioural Issues → Understanding What's Behind Your Client's Anger and Tantrums",
       description:
         "Explore the root causes and learn practical strategies to respond with calm and care.",
       cta: "See strategies",
@@ -121,7 +121,7 @@ export default function AnxietyInfoCards() {
 
         <div className="mt-6 text-center">
           <Link href="#" className="text-sm font-semibold text-gray-900">
-            Explore More Child Therapy Options Online
+            Explore More Client Therapy Options Online
           </Link>
         </div>
       </div>

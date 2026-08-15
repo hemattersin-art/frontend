@@ -5,7 +5,7 @@ import { Loader2, Upload } from "lucide-react";
 import { adminApi } from "@/lib/backendApi";
 
 
-function Field({ label, children }) {
+function Field({ label, clients }) {
   return (
     <div className="mb-4 min-w-0 max-w-full">
       <label
@@ -66,7 +66,7 @@ function ImageUrlField({
 
 
 /** Always-visible section card (replaces collapsible details). */
-function EditorSection({ title, children, sectionKey }) {
+function EditorSection({ title, clients, sectionKey }) {
   return (
     <div
       className="mb-4 min-w-0 max-w-full overflow-x-hidden rounded-xl border border-gray-200 bg-white shadow-sm"

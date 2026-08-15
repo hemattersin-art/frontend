@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Page Not Found - Little Care",
+  title: "Page Not Found - HeMatters",
 };
 
 export default function NotFound() {

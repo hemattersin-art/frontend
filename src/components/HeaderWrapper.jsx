@@ -8,7 +8,8 @@ export default function HeaderWrapper() {
   
   // Hide global site header on admin, superadmin, psychologist, finance dashboards
   // Note: /online-child-psychologist (listing page) should show header, only /psychologist (dashboard) should hide it
-  const shouldHideCompletely = pathname.startsWith('/admin') || 
+  const shouldHideCompletely = pathname === '/' ||
+                                pathname.startsWith('/admin') || 
                                 pathname.startsWith('/superadmin') || 
                                 pathname.startsWith('/finance') ||
                                 (pathname.startsWith('/psychologist') && !pathname.startsWith('/online-child-psychologist'));

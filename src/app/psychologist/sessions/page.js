@@ -420,8 +420,7 @@ export default function PsychologistSessions() {
     const q = searchTerm.trim().toLowerCase();
     return list.filter(s => {
       const name = `${s.client?.first_name || ''} ${s.client?.last_name || ''}`.trim().toLowerCase();
-      const child = (s.client?.child_name || '').toLowerCase();
-      return name.includes(q) || child.includes(q);
+      return name.includes(q);
     });
   };
   const filteredUpcoming = filterBySearch(sortedUpcomingSessions);

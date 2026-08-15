@@ -566,11 +566,11 @@ export default function Header() {
                   handleHomeClick();
                 }}
                 className="hover:opacity-80 transition-opacity cursor-pointer"
-                aria-label="Little Care - Go to homepage"
+                aria-label="HeMatters - Go to homepage"
               >
                 <img 
                   src="/mainlogo.webp"
-                  alt="Little Care"
+                  alt="HeMatters"
                   width={120}
                   height={40}
                   className="object-contain"
@@ -657,7 +657,7 @@ export default function Header() {
                             )}
                           </div>
 
-                          {/* Child Development & Learning */}
+                          {/* Client Development & Learning */}
                           <div 
                             className="relative"
                             onMouseEnter={() => {
@@ -678,7 +678,7 @@ export default function Header() {
                                   setActiveSubmenu(null);
                                 }}
                               >
-                                <h2 className="text-gray-900 hover:translate-x-1 transition-all duration-200" style={{ fontSize: '16px', fontWeight: 500, lineHeight: '1.2', margin: 0 }}>Child Development & Learning</h2>
+                                <h2 className="text-gray-900 hover:translate-x-1 transition-all duration-200" style={{ fontSize: '16px', fontWeight: 500, lineHeight: '1.2', margin: 0 }}>Client Development & Learning</h2>
                               <svg className="w-4 h-4 text-gray-500 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                               </svg>
@@ -1318,11 +1318,11 @@ export default function Header() {
                     setIsMobileMenuOpen(false);
                   }}
                   className="hover:opacity-80 transition-opacity cursor-pointer"
-                  aria-label="Little Care - Go to homepage"
+                  aria-label="HeMatters - Go to homepage"
                 >
                   <img 
                     src="/mainlogo.webp"
-                    alt="Little Care"
+                    alt="HeMatters"
                     width={120}
                     height={40}
                     className="object-contain"
@@ -1475,13 +1475,13 @@ export default function Header() {
                           )}
                         </div>
 
-                        {/* Child Development & Learning */}
+                        {/* Client Development & Learning */}
                         <div>
                           <div 
                             className="flex items-center justify-between py-1.5 cursor-pointer hover:bg-gray-50 rounded-md px-2"
                             onClick={() => toggleMobileSubmenu('development')}
                           >
-                            <h2 className="text-gray-900 mobile-submenu-header" style={{ fontSize: '15px', fontWeight: 500, lineHeight: '1.3', margin: 0 }}>Child Development & Learning</h2>
+                            <h2 className="text-gray-900 mobile-submenu-header" style={{ fontSize: '15px', fontWeight: 500, lineHeight: '1.3', margin: 0 }}>Client Development & Learning</h2>
                             <svg className={`w-4 h-4 text-gray-500 transition-transform ${isMobileSubmenuOpen.development ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                             </svg>

@@ -73,8 +73,6 @@ export default function UserModal({ isOpen, onClose, onSave, user = null, mode =
     email: '',
     country_code: '+91',
     phone: '',
-    child_name: '',
-    child_age: '',
     password: '',
     role: 'client',
     is_active: true
@@ -105,8 +103,6 @@ export default function UserModal({ isOpen, onClose, onSave, user = null, mode =
           email: user.email || '',
           country_code,
           phone,
-          child_name: profile.child_name || '',
-          child_age: profile.child_age != null ? String(profile.child_age) : '',
           password: '',
           role: user.role || 'client',
           is_active: user.is_active !== false
@@ -118,8 +114,6 @@ export default function UserModal({ isOpen, onClose, onSave, user = null, mode =
           email: '',
           country_code: '+91',
           phone: '',
-          child_name: '',
-          child_age: '',
           password: '',
           role: 'client',
           is_active: true
@@ -168,8 +162,6 @@ export default function UserModal({ isOpen, onClose, onSave, user = null, mode =
         lastName: formData.lastName || '',
         email: formData.email.trim().toLowerCase(),
         phone: fullPhone,
-        child_name: formData.child_name?.trim() || undefined,
-        child_age: formData.child_age !== '' ? formData.child_age : undefined,
         role: resolvedRole,
         is_active: formData.is_active,
         ...(mode === 'add' && { password: formData.password }),
@@ -289,36 +281,7 @@ export default function UserModal({ isOpen, onClose, onSave, user = null, mode =
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">
-                Child Name <span className="text-slate-400 font-normal">(optional)</span>
-              </label>
-              <input
-                type="text"
-                name="child_name"
-                value={formData.child_name}
-                onChange={handleChange}
-                placeholder="Child's name"
-                className="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-[#3f2e73]/20 focus:border-[#3f2e73]"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">
-                Child Age <span className="text-slate-400 font-normal">(optional)</span>
-              </label>
-              <input
-                type="number"
-                name="child_age"
-                value={formData.child_age}
-                onChange={handleChange}
-                min={1}
-                max={18}
-                placeholder="1–18"
-                className="w-full px-3 py-2.5 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-[#3f2e73]/20 focus:border-[#3f2e73]"
-              />
-            </div>
-          </div>
+
 
           {mode === 'add' && (
             <div>

@@ -14,11 +14,11 @@ import { PostHogProvider } from "@/components/PostHogProvider";
 
 export const metadata = {
   title: {
-    default: "India's Trusted Child Psychologist | Online Child Counseling",
-    template: "%s | Little Care"
+    default: "India's Trusted Psychologist | Online Client Counseling",
+    template: "%s | HeMatters"
   },
   description:
-    "Connect with experienced child psychologists for safe, supportive online child counseling. Help your child manage anxiety, behavior, or school stress from the comfort of home.",
+    "Connect with experienced psychologists for safe, supportive online client counseling. Help your client manage anxiety, behavior, or school stress from the comfort of home.",
   icons: {
     icon: [
       { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
@@ -29,26 +29,26 @@ export const metadata = {
     ],
   },
   openGraph: {
-    title: "India's Trusted Child Psychologist | Online Child Counseling",
+    title: "India's Trusted Psychologist | Online Client Counseling",
     description:
-      "Connect with experienced child psychologists for safe, supportive online child counseling. Help your child manage anxiety, behavior, or school stress from the comfort of home.",
+      "Connect with experienced psychologists for safe, supportive online client counseling. Help your client manage anxiety, behavior, or school stress from the comfort of home.",
     type: "website",
-    siteName: "Little Care",
+    siteName: "HeMatters",
     url: "https://www.little.care",
     images: [
       {
         url: "https://www.little.care/favicon.png",
         width: 1200,
         height: 630,
-        alt: "Little Care logo",
+        alt: "HeMatters logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "India's Trusted Child Psychologist | Online Child Counseling",
+    title: "India's Trusted Psychologist | Online Client Counseling",
     description:
-      "Connect with experienced child psychologists for safe, supportive online child counseling. Help your child manage anxiety, behavior, or school stress from the comfort of home.",
+      "Connect with experienced psychologists for safe, supportive online client counseling. Help your client manage anxiety, behavior, or school stress from the comfort of home.",
     images: ["https://www.little.care/favicon.png"],
   },
   robots: {
@@ -296,9 +296,9 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "MedicalBusiness",
-              name: "Little Care",
+              name: "HeMatters",
               description:
-                "Connect with experienced child psychologists for safe, supportive online child counseling. Help your child manage anxiety, behavior, or school stress from the comfort of home.",
+                "Connect with experienced psychologists for safe, supportive online client counseling. Help your client manage anxiety, behavior, or school stress from the comfort of home.",
               url: "https://www.little.care",
               logo: {
                 "@type": "ImageObject",
@@ -314,9 +314,9 @@ export default function RootLayout({ children }) {
                 addressCountry: "IN",
               },
               medicalSpecialty: [
-                "Child Psychology",
-                "Child Counseling",
-                "Parent Support",
+                "Client Psychology",
+                "Client Counseling",
+                "Family Support",
               ],
               serviceType: "Online Therapy",
               areaServed: "Worldwide",
@@ -340,7 +340,7 @@ export default function RootLayout({ children }) {
               <ConditionalProviders>
                 <HeaderWrapper />
                 <ConditionalPadding>
-                  {children}
+                  { children }
                 </ConditionalPadding>
                 <FooterWrapper />
                 <WhatsAppWidgetWrapper />

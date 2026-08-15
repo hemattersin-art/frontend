@@ -47,8 +47,7 @@ export default function ContactCompletionWarning({
         {/* Content */}
         <div className="p-6">
           <div className="mb-4">
-            <p className="text-gray-700 mb-4">
-              To book therapy sessions, please complete your contact information first. This helps us provide better care for your child.
+              To book therapy sessions, please complete your contact information first. This helps us provide better care for you.
             </p>
             
             <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
@@ -59,7 +58,6 @@ export default function ContactCompletionWarning({
                     {field.key === 'first_name' && <User className="h-4 w-4 mr-2" />}
                     {field.key === 'last_name' && <User className="h-4 w-4 mr-2" />}
                     {field.key === 'phone_number' && <Phone className="h-4 w-4 mr-2" />}
-                    {(field.key === 'child_name' || field.key === 'child_age') && <Baby className="h-4 w-4 mr-2" />}
                     {field.label}
                   </li>
                 ))}

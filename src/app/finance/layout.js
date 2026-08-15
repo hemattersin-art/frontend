@@ -213,7 +213,7 @@ export default function FinanceLayout({ children }) {
             <a 
               href="/finance"
               className="hover:opacity-80 transition-opacity cursor-pointer"
-              aria-label="Little Care - Go to finance dashboard"
+              aria-label="HeMatters - Go to finance dashboard"
               onClick={() => {
                 if (typeof window !== 'undefined' && window.innerWidth < 1024) {
                   setIsSidebarOpen(false);
@@ -222,7 +222,7 @@ export default function FinanceLayout({ children }) {
             >
               <img 
                 src="/mainlogo.webp"
-                alt="Little Care - Finance Dashboard"
+                alt="HeMatters - Finance Dashboard"
                 width={120}
                 height={40}
                 className="object-contain"
@@ -282,11 +282,11 @@ export default function FinanceLayout({ children }) {
             <a 
               href="/finance"
               className="hover:opacity-80 transition-opacity cursor-pointer"
-              aria-label="Little Care - Go to finance dashboard"
+              aria-label="HeMatters - Go to finance dashboard"
             >
               <img 
                 src="/mainlogo.webp"
-                alt="Little Care - Finance Dashboard"
+                alt="HeMatters - Finance Dashboard"
                 width={120}
                 height={40}
                 className="object-contain"
@@ -361,7 +361,7 @@ export default function FinanceLayout({ children }) {
 
         {/* Page content - Add padding-top to account for fixed header */}
         <main className="pt-20 lg:pt-24">
-          {children}
+          { children }
         </main>
       </div>
 

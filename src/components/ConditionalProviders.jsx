@@ -25,7 +25,7 @@ const ConditionalProviders = memo(({ children }) => {
     return (
       <AuthProvider>
         <ConditionalClickBurst />
-        {children}
+        { children }
       </AuthProvider>
     );
   }
@@ -36,7 +36,7 @@ const ConditionalProviders = memo(({ children }) => {
       <ConditionalClickBurst />
       <SocketProvider>
         <NotificationProvider>
-          {children}
+          { children }
         </NotificationProvider>
       </SocketProvider>
     </AuthProvider>

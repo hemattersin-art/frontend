@@ -39,7 +39,7 @@ export default function TherapyTypesSplit({ therapyType = "individual", cmsData 
         },
         {
           title: "Separation Anxiety",
-          description: "Fear of being away from parents or caregivers. This is common in younger children but can affect older kids too."
+          description: "Fear of being away from families or caregivers. This is common in younger clients but can affect older kids too."
         },
         {
           title: "Social Anxiety",
@@ -69,19 +69,19 @@ export default function TherapyTypesSplit({ therapyType = "individual", cmsData 
       types: [
         {
           title: "Cognitive Behavioral Therapy (CBT)",
-          description: "Helps children identify and change negative thought patterns that contribute to emotional outbursts."
+          description: "Helps clients identify and change negative thought patterns that contribute to emotional outbursts."
         },
         {
           title: "Emotion Regulation Training",
-          description: "Teaches children strategies to manage and express their feelings in healthy ways."
+          description: "Teaches clients strategies to manage and express their feelings in healthy ways."
         },
         {
           title: "Mindfulness Techniques",
-          description: "Introduces calming practices to help children stay present and manage overwhelming emotions."
+          description: "Introduces calming practices to help clients stay present and manage overwhelming emotions."
         },
         {
-          title: "Parent-Child Interaction Therapy",
-          description: "Involves parents in the therapeutic process to create consistent emotional support at home."
+          title: "interactive Interaction Therapy",
+          description: "Involves families in the therapeutic process to create consistent emotional support at home."
         }
       ],
       buttonText: "Get Started with Big Emotions Therapy"
@@ -102,8 +102,8 @@ export default function TherapyTypesSplit({ therapyType = "individual", cmsData 
           description: "Specific exercises to improve sustained attention and concentration."
         },
         {
-          title: "Parent Coaching",
-          description: "Guidance for parents on managing ADHD symptoms and supporting their child's success."
+          title: "Family Coaching",
+          description: "Guidance for families on managing ADHD symptoms and supporting their client's success."
         }
       ],
       buttonText: "Start ADHD Support Today"
@@ -245,7 +245,7 @@ export default function TherapyTypesSplit({ therapyType = "individual", cmsData 
               <div className="absolute inset-0" style={{ borderRadius: 0, minHeight: '380px' }}>
                 <Image
                   src={currentContent.rightImageUrl || "/rightside5th.png"}
-                  alt={currentContent.title ? `${currentContent.title} - Therapy types illustration` : "Child counseling therapy types illustration"}
+                  alt={currentContent.title ? `${currentContent.title} - Therapy types illustration` : "Client counseling therapy types illustration"}
                   fill
                   className="object-cover"
                   sizes="(max-width: 768px) calc(100vw - 48px), 100vw"
@@ -261,7 +261,7 @@ export default function TherapyTypesSplit({ therapyType = "individual", cmsData 
             <div className="absolute inset-0" style={{ minHeight: '400px' }}>
               <Image
                 src={currentContent.rightImageUrl || "/rightside5th.png"}
-                alt={currentContent.title ? `${currentContent.title} - Therapy types illustration` : "Child counseling therapy types illustration"}
+                alt={currentContent.title ? `${currentContent.title} - Therapy types illustration` : "Client counseling therapy types illustration"}
                 fill
                 className="object-cover"
                 sizes="50vw"

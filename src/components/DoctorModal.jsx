@@ -15,34 +15,34 @@ const CHILD_FOLLOW_TIERS = [
 
 const DEFAULT_CHILD_SPECIALIST_FORM = {
   initial: {
-    parent_only: { durationLabel: '1 hr', price: '1699' },
-    child_only: { durationLabel: '1.5 hr', price: '1899' },
+    adult_only: { durationLabel: '1 hr', price: '1699' },
+    adult_only: { durationLabel: '1.5 hr', price: '1899' },
     family: { durationLabel: '2 hr', price: '2399' },
   },
   followUpPackages: {
     '1': {
-      parent_only: { durationLabel: '1 hr', price: '1599' },
-      child_only: { durationLabel: '1 hr', price: '1599' },
+      adult_only: { durationLabel: '1 hr', price: '1599' },
+      adult_only: { durationLabel: '1 hr', price: '1599' },
       family: { durationLabel: '1.5 hr', price: '1899' },
     },
     '3': {
-      parent_only: { durationLabel: '1 hr', price: '4588' },
-      child_only: { durationLabel: '1 hr', price: '4588' },
+      adult_only: { durationLabel: '1 hr', price: '4588' },
+      adult_only: { durationLabel: '1 hr', price: '4588' },
       family: { durationLabel: '1.5 hr', price: '5188' },
     },
     '6': {
-      parent_only: { durationLabel: '1 hr', price: '8988' },
-      child_only: { durationLabel: '1 hr', price: '8988' },
+      adult_only: { durationLabel: '1 hr', price: '8988' },
+      adult_only: { durationLabel: '1 hr', price: '8988' },
       family: { durationLabel: '1.5 hr', price: '10188' },
     },
     '9': {
-      parent_only: { durationLabel: '1 hr', price: '13288' },
-      child_only: { durationLabel: '1 hr', price: '13288' },
+      adult_only: { durationLabel: '1 hr', price: '13288' },
+      adult_only: { durationLabel: '1 hr', price: '13288' },
       family: { durationLabel: '1.5 hr', price: '15088' },
     },
     '12plus': {
-      parent_only: { durationLabel: '1 hr', price: '17388' },
-      child_only: { durationLabel: '1 hr', price: '17388' },
+      adult_only: { durationLabel: '1 hr', price: '17388' },
+      adult_only: { durationLabel: '1 hr', price: '17388' },
       family: { durationLabel: '1.5 hr', price: '19788' },
     },
   },
@@ -52,7 +52,7 @@ function mergeChildSpecialistFormFromApi(raw) {
   const next = JSON.parse(JSON.stringify(DEFAULT_CHILD_SPECIALIST_FORM));
   if (!raw || typeof raw !== 'object') return next;
   if (raw.initial && typeof raw.initial === 'object') {
-    ['parent_only', 'child_only', 'family'].forEach((k) => {
+    ['adult_only', 'adult_only', 'family'].forEach((k) => {
       if (raw.initial[k]) {
         next.initial[k] = {
           ...next.initial[k],
@@ -68,7 +68,7 @@ function mergeChildSpecialistFormFromApi(raw) {
   if (raw.followUpPackages && typeof raw.followUpPackages === 'object') {
     CHILD_FOLLOW_TIERS.forEach(({ key: tier }) => {
       if (!raw.followUpPackages[tier]) return;
-      ['parent_only', 'child_only', 'family'].forEach((k) => {
+      ['adult_only', 'adult_only', 'family'].forEach((k) => {
         if (raw.followUpPackages[tier][k]) {
           next.followUpPackages[tier][k] = {
             ...next.followUpPackages[tier][k],
@@ -87,13 +87,13 @@ function mergeChildSpecialistFormFromApi(raw) {
 }
 
 const DURATION_MINUTES = {
-  initial: { parent_only: 60, child_only: 90, family: 120 },
-  followUp: { parent_only: 60, child_only: 60, family: 90 },
+  initial: { adult_only: 60, adult_only: 90, family: 120 },
+  followUp: { adult_only: 60, adult_only: 60, family: 90 },
 };
 
 function buildChildSpecialistPricingPayload(form) {
   const initial = {};
-  ['parent_only', 'child_only', 'family'].forEach((k) => {
+  ['adult_only', 'adult_only', 'family'].forEach((k) => {
     const cell = form.initial[k];
     initial[k] = {
       durationLabel: cell.durationLabel,
@@ -104,7 +104,7 @@ function buildChildSpecialistPricingPayload(form) {
   const followUpPackages = {};
   CHILD_FOLLOW_TIERS.forEach(({ key: tier }) => {
     followUpPackages[tier] = {};
-    ['parent_only', 'child_only', 'family'].forEach((k) => {
+    ['adult_only', 'adult_only', 'family'].forEach((k) => {
       const cell = form.followUpPackages[tier][k];
       followUpPackages[tier][k] = {
         durationLabel: cell.durationLabel,
@@ -164,7 +164,7 @@ export default function DoctorModal({
   doctor = null, 
   mode = 'add' 
 }) {
-  /** Snapshot of better-parent packages + original DB ids when switching to child specialist, or loaded from API while child UI is shown. */
+  /** Snapshot of better-parent packages + original DB ids when switching to client specialist, or loaded from API while client UI is shown. */
   const betterParentPackagesDraftRef = useRef(null);
 
   const [originalPackages, setOriginalPackages] = useState([]);
@@ -292,7 +292,7 @@ export default function DoctorModal({
 
   // Fetch packages for a psychologist when editing.
   // Child-specialist rows (package_type cs_*) are excluded from "better parenting" session packages.
-  // If applyToForm is false (psychologist opens as child specialist), we only fill betterParentPackagesDraftRef
+  // If applyToForm is false (psychologist opens as client specialist), we only fill betterParentPackagesDraftRef
   // so switching back to Better parenting restores standard packages without losing them.
   const fetchPsychologistPackages = async (psychologistId, applyToForm) => {
     try {
@@ -502,7 +502,7 @@ export default function DoctorModal({
 
       const parsedPhone = parsePhoneNumber(doctor.phone || '');
       const childSpecialistEffective = isChildSpecialistProfile(doctor);
-      const mergedChildForm = mergeChildSpecialistFormFromApi(doctor.child_specialist_pricing);
+      const mergedChildForm = mergeChildSpecialistFormFromApi(doctor.specialist_pricing);
 
       // Store original doctor data for comparison (normalize to match backend format)
       const originalData = {
@@ -530,8 +530,8 @@ export default function DoctorModal({
         faq_question_3: doctor.faq_question_3 || null,
         faq_answer_3: doctor.faq_answer_3 || null,
         specialist_category:
-          doctor.specialist_category === 'child_specialist' ? 'child_specialist' : 'better_parent',
-        child_specialist_pricing_json: childSpecialistEffective
+          doctor.specialist_category === 'specialist' ? 'specialist' : 'better_parent',
+        specialist_pricing_json: childSpecialistEffective
           ? JSON.stringify(buildChildSpecialistPricingPayload(mergedChildForm))
           : ''
       };
@@ -575,7 +575,7 @@ export default function DoctorModal({
         faq_answer_2: doctor.faq_answer_2 || '',
         faq_question_3: doctor.faq_question_3 || '',
         faq_answer_3: doctor.faq_answer_3 || '',
-        specialistCategory: childSpecialistEffective ? 'child_specialist' : 'better_parent'
+        specialistCategory: childSpecialistEffective ? 'specialist' : 'better_parent'
       });
       
       // Fetch packages for this psychologist
@@ -939,7 +939,7 @@ export default function DoctorModal({
     if ((formData.designation || '').toLowerCase().includes('psychiatrist')) return;
     const prev = formData.specialistCategory;
 
-    if (prev === 'better_parent' && next === 'child_specialist') {
+    if (prev === 'better_parent' && next === 'specialist') {
       betterParentPackagesDraftRef.current = {
         packages: JSON.parse(JSON.stringify(formData.packages)),
         originalPackages: [...originalPackages],
@@ -948,7 +948,7 @@ export default function DoctorModal({
       return;
     }
 
-    if (prev === 'child_specialist' && next === 'better_parent') {
+    if (prev === 'specialist' && next === 'better_parent') {
       const snap = betterParentPackagesDraftRef.current;
       if (snap && Array.isArray(snap.packages)) {
         setFormData((p) => {
@@ -1202,24 +1202,24 @@ export default function DoctorModal({
 
     if (currentData.specialist_category !== originalData.specialist_category) {
       changedFields.specialist_category =
-        currentData.specialist_category === 'child_specialist' ? 'child_specialist' : 'better_parent';
+        currentData.specialist_category === 'specialist' ? 'specialist' : 'better_parent';
     }
 
-    const origChildJson = originalData.child_specialist_pricing_json || '';
-    const curChildJson = currentData.child_specialist_pricing_json || '';
-    if (currentData.specialist_category === 'child_specialist') {
+    const origChildJson = originalData.specialist_pricing_json || '';
+    const curChildJson = currentData.specialist_pricing_json || '';
+    if (currentData.specialist_category === 'specialist') {
       if (curChildJson !== origChildJson) {
         try {
-          changedFields.child_specialist_pricing = JSON.parse(curChildJson);
+          changedFields.specialist_pricing = JSON.parse(curChildJson);
         } catch {
           /* ignore */
         }
       }
     } else if (
-      originalData.specialist_category === 'child_specialist' ||
-      (origChildJson && currentData.specialist_category !== 'child_specialist')
+      originalData.specialist_category === 'specialist' ||
+      (origChildJson && currentData.specialist_category !== 'specialist')
     ) {
-      changedFields.child_specialist_pricing = null;
+      changedFields.specialist_pricing = null;
     }
 
     // Compare languages_json
@@ -1316,26 +1316,26 @@ export default function DoctorModal({
     // Availability is optional in both add and edit (can be set via daily availability adder)
     // (no validation for availability)
 
-    if (!isPsychiatristForm && formData.specialistCategory !== 'child_specialist') {
+    if (!isPsychiatristForm && formData.specialistCategory !== 'specialist') {
       if (!formData.price || String(formData.price).trim() === '') {
         newErrors.price = 'Individual session price is required';
       }
     }
-    if (!isPsychiatristForm && formData.specialistCategory === 'child_specialist') {
+    if (!isPsychiatristForm && formData.specialistCategory === 'specialist') {
       try {
         const built = buildChildSpecialistPricingPayload(childSpecialistPricing);
         const flat = [];
-        ['parent_only', 'child_only', 'family'].forEach((k) => flat.push(built.initial[k].price));
+        ['adult_only', 'adult_only', 'family'].forEach((k) => flat.push(built.initial[k].price));
         CHILD_FOLLOW_TIERS.forEach(({ key: tier }) => {
-          ['parent_only', 'child_only', 'family'].forEach((k) =>
+          ['adult_only', 'adult_only', 'family'].forEach((k) =>
             flat.push(built.followUpPackages[tier][k].price)
           );
         });
         if (flat.some((n) => !Number.isFinite(n) || n <= 0)) {
-          newErrors.childSpecialistPricing = 'Enter valid positive prices for all child specialist options';
+          newErrors.childSpecialistPricing = 'Enter valid positive prices for all client specialist options';
         }
       } catch {
-        newErrors.childSpecialistPricing = 'Invalid child specialist pricing';
+        newErrors.childSpecialistPricing = 'Invalid client specialist pricing';
       }
     }
 
@@ -1425,15 +1425,15 @@ export default function DoctorModal({
         faq_answer_3: formData.faq_answer_3?.trim() || null,
         specialist_category: isPsychiatristForm
           ? 'better_parent'
-          : formData.specialistCategory === 'child_specialist'
-            ? 'child_specialist'
+          : formData.specialistCategory === 'specialist'
+            ? 'specialist'
             : 'better_parent',
-        child_specialist_pricing:
-          !isPsychiatristForm && formData.specialistCategory === 'child_specialist'
+        specialist_pricing:
+          !isPsychiatristForm && formData.specialistCategory === 'specialist'
             ? buildChildSpecialistPricingPayload(childSpecialistPricing)
             : null,
-        child_specialist_pricing_json:
-          !isPsychiatristForm && formData.specialistCategory === 'child_specialist'
+        specialist_pricing_json:
+          !isPsychiatristForm && formData.specialistCategory === 'specialist'
             ? JSON.stringify(buildChildSpecialistPricingPayload(childSpecialistPricing))
             : ''
       };
@@ -1901,12 +1901,12 @@ export default function DoctorModal({
                   className="w-full max-w-md px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3f2e73]/20 focus:border-[#3f2e73] text-sm bg-white"
                 >
                   <option value="better_parent">Better parenting (standard pricing &amp; packages)</option>
-                  <option value="child_specialist">Child specialist (initial session + follow-up package plans)</option>
+                  <option value="specialist">Client specialist (initial session + follow-up package plans)</option>
                 </select>
               </div>
             )}
 
-            {!isPsychiatristForm && formData.specialistCategory === 'child_specialist' ? (
+            {!isPsychiatristForm && formData.specialistCategory === 'specialist' ? (
               <div className="space-y-6">
                 {errors.childSpecialistPricing && (
                   <p className="text-red-500 text-sm">{errors.childSpecialistPricing}</p>
@@ -1917,8 +1917,8 @@ export default function DoctorModal({
                   </div>
                   <div className="space-y-2">
                     {[
-                      ['parent_only', 'Parent only'],
-                      ['child_only', 'Child only'],
+                      ['adult_only', 'Family only'],
+                      ['adult_only', 'Client only'],
                       ['family', 'Family'],
                     ].map(([key, label]) => (
                       <div
@@ -1955,8 +1955,8 @@ export default function DoctorModal({
                       >
                         <p className="text-xs font-semibold text-[#3f2e73]">{tierLabel}</p>
                         {[
-                          ['parent_only', 'Parent only'],
-                          ['child_only', 'Child only'],
+                          ['adult_only', 'Family only'],
+                          ['adult_only', 'Client only'],
                           ['family', 'Family'],
                         ].map(([vKey, vLabel]) => (
                           <div

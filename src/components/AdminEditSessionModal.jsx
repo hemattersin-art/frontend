@@ -448,11 +448,7 @@ export default function AdminEditSessionModal({
                     }
                     return 'Client';
                   })()}
-                  {session.client?.child_name && (
-                    <div className="text-xs text-gray-500 mt-1">
-                      Child: {session.client.child_name} {session.client.child_age ? `(${session.client.child_age} years)` : ''}
-                    </div>
-                  )}
+                  
                 </div>
                 <input type="hidden" value={clientId} name="client_id" />
               </div>

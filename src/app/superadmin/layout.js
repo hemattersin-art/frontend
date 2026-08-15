@@ -331,11 +331,11 @@ export default function SuperAdminLayout({ children }) {
             <a 
               href="/superadmin"
               className="hover:opacity-80 transition-opacity cursor-pointer"
-              aria-label="Little Care - Go to super admin dashboard"
+              aria-label="HeMatters - Go to super admin dashboard"
             >
               <img 
                 src="/mainlogo.webp"
-                alt="Little Care"
+                alt="HeMatters"
                 width={120}
                 height={40}
                 className="object-contain"
@@ -444,7 +444,7 @@ export default function SuperAdminLayout({ children }) {
         
         {/* Page content */}
         <main className="min-h-screen">
-          {children}
+          { children }
         </main>
       </div>
     </div>

@@ -442,7 +442,7 @@ export default function VideosShowcase({ cmsData = null }) {
                             <div className="absolute inset-0 w-full h-full overflow-hidden">
                               <img
                                 src={thumbnailUrl || youtubeThumb || '/mainlogo.webp'}
-                                alt={displayVideos[i]?.title ? `${displayVideos[i].title} - Video review thumbnail` : 'Child counseling video review thumbnail'}
+                                alt={displayVideos[i]?.title ? `${displayVideos[i].title} - Video review thumbnail` : 'Client counseling video review thumbnail'}
                                 className="absolute inset-0 w-full h-full object-cover"
                                 style={{ 
                                   width: '100%', 
@@ -501,7 +501,7 @@ export default function VideosShowcase({ cmsData = null }) {
                             <div className="absolute inset-0 w-full h-full overflow-hidden">
                               <img
                                 src={thumbnailUrl || '/mainlogo.webp'}
-                                alt={displayVideos[i]?.title ? `${displayVideos[i].title} - Video review thumbnail` : 'Child counseling video review thumbnail'}
+                                alt={displayVideos[i]?.title ? `${displayVideos[i].title} - Video review thumbnail` : 'Client counseling video review thumbnail'}
                                 className="absolute inset-0 w-full h-full object-cover"
                                 style={{ 
                                   width: '100%', 

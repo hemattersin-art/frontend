@@ -13,9 +13,9 @@ export function getSessionDurationMinutesFromPackageType(packageType) {
   }
 
   if (pt.startsWith('cs_fu_')) {
-    const m = /^cs_fu_[^_]+_(parent|child|family)$/.exec(pt);
+    const m = /^cs_fu_[^_]+_(family|client|family)$/.exec(pt);
     if (m) {
-      if (m[1] === 'parent' || m[1] === 'child') return 60;
+      if (m[1] === 'family' || m[1] === 'client') return 60;
       if (m[1] === 'family') return 90;
     }
   }
@@ -23,7 +23,7 @@ export function getSessionDurationMinutesFromPackageType(packageType) {
   return 50;
 }
 
-/** Initial vs follow-up vs generic (child specialist catalog). */
+/** Initial vs follow-up vs generic (client specialist catalog). */
 export function getChildSpecialistBookingCategory(packageType) {
   if (!packageType || typeof packageType !== 'string') return null;
   const pt = packageType.trim();

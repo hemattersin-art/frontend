@@ -57,7 +57,7 @@ export default function BenefitsSection({ therapyType = "individual", cmsData = 
         },
         {
           title: "Navigate life transitions",
-          description: "Get support during major changes like marriage, children, career shifts, or relocation."
+          description: "Get support during major changes like marriage, clients, career shifts, or relocation."
         },
         {
           title: "Create shared goals",
@@ -94,12 +94,12 @@ export default function BenefitsSection({ therapyType = "individual", cmsData = 
         }
       ]
     },
-    child: {
-      title: "Benefits of child therapy",
+    client: {
+      title: "Benefits of client therapy",
       benefits: [
         {
           title: "Develop emotional regulation",
-          description: "Help your child learn to manage big feelings and respond appropriately to different situations."
+          description: "Help your client learn to manage big feelings and respond appropriately to different situations."
         },
         {
           title: "Improve social skills",
@@ -111,7 +111,7 @@ export default function BenefitsSection({ therapyType = "individual", cmsData = 
         },
         {
           title: "Build self-esteem",
-          description: "Help your child develop a positive self-image and confidence in their abilities."
+          description: "Help your client develop a positive self-image and confidence in their abilities."
         },
         {
           title: "Support academic success",
@@ -119,7 +119,7 @@ export default function BenefitsSection({ therapyType = "individual", cmsData = 
         },
         {
           title: "Strengthen family relationships",
-          description: "Improve communication and understanding between your child and the rest of the family."
+          description: "Improve communication and understanding between your client and the rest of the family."
         }
       ]
     },
@@ -185,24 +185,24 @@ export default function BenefitsSection({ therapyType = "individual", cmsData = 
       title: "Understanding Worry and Anxiety in Kids",
       benefits: [
         {
-          title: "Anxiety doesn't mean something is wrong with your child",
+          title: "Anxiety doesn't mean something is wrong with your client",
           description: "It means their brain is working extra hard to keep them safe."
         },
         {
-          title: "Anxiety in children is common and not a weakness",
+          title: "Anxiety in clients is common and not a weakness",
           description: "It signals that they may need extra emotional care."
         },
         {
           title: "Kids learn tools to manage fears",
-          description: "With child anxiety counseling online, children develop coping strategies."
+          description: "With client anxiety counseling online, clients develop coping strategies."
         },
         {
-          title: "Parents receive guidance through support",
-          description: "Support for child anxiety helps parents understand and assist their children."
+          title: "Families receive guidance through support",
+          description: "Support for client anxiety helps families understand and assist their clients."
         },
         {
-          title: "Get Child Anxiety Counseling Online With Parent Support",
-          description: "Comprehensive care that addresses both child and family needs."
+          title: "Get Client Anxiety Counseling Online With Family Support",
+          description: "Comprehensive care that addresses both client and family needs."
         }
       ]
     }
@@ -272,7 +272,7 @@ export default function BenefitsSection({ therapyType = "individual", cmsData = 
             <div className="relative w-[500px] h-[600px]">
               <Image
                 src={benefitsImageUrl}
-                alt={currentContent.title ? `${currentContent.title} - Benefits illustration` : "Child counseling benefits illustration"}
+                alt={currentContent.title ? `${currentContent.title} - Benefits illustration` : "Client counseling benefits illustration"}
                 fill
                 className="object-cover rounded-lg"
                 sizes="500px"

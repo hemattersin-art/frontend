@@ -11,9 +11,9 @@ export default function ChooseOptions() {
     {
       id: 1,
       tags: ["Counseling", "Emotions"],
-      title: "Child\nCounseling",
+      title: "Client\nCounseling",
       description: "A safe space for your kids to express & grow.",
-      image: "/Child Counseling.webp",
+      image: "/Client Counseling.webp",
       gradient: "from-[#DEEFDC] to-white",
       tagColors: {
         primary: "bg-white text-black",
@@ -24,9 +24,9 @@ export default function ChooseOptions() {
     {
       id: 2,
       tags: ["Assessments", "Tests"],
-      title: "Child\nAssessment", 
-      description: "Find your child's needs & strengths to grow.",
-      image: "/Child Assessment.webp",
+      title: "Client\nAssessment", 
+      description: "Find your client's needs & strengths to grow.",
+      image: "/Client Assessment.webp",
       gradient: "from-[#f1e7f9] to-white",
       tagColors: {
         primary: "bg-white text-black",
@@ -36,7 +36,7 @@ export default function ChooseOptions() {
     },
     {
       id: 3,
-      tags: ["Parents", "Workshops"],
+      tags: ["Families", "Workshops"],
       title: "Better\nParenting",
       description: "Learn, Connect & Build a wonderful home.", 
       image: "/Better parenting.webp",
@@ -197,7 +197,7 @@ export default function ChooseOptions() {
         <div className="text-center md:text-left mb-8 md:mb-6 max-w-4xl mx-auto px-4">
           <p className="p1 text-base md:text-lg mb-2">Let us guide you.</p>
           <h2 className="choose-options-heading text-base md:text-xl lg:text-2xl font-semibold" style={{ fontSize: '24px', fontWeight: 600, lineHeight: '1.1' }}>
-            Choose the Right Child Counseling Option to Get Started
+            Choose the Right Client Counseling Option to Get Started
           </h2>
         </div>
 
@@ -254,7 +254,7 @@ export default function ChooseOptions() {
                   fill
                   className={`${card.imageClass ? `${card.imageClass.replace('object-[50%_100%]', 'object-center')}` : "object-cover object-center md:object-[50%_100%]"}`}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  priority={card.image === "/Child Assessment.webp"}
+                  priority={card.image === "/Client Assessment.webp"}
                 />
                 
                 {/* Read More Button */}

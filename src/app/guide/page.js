@@ -408,7 +408,7 @@ const Guide = () => {
                         imageSrc = '/doug.png';
                       } else if (name.includes('ashley') || name.includes('ash') || name.includes('sarah')) {
                         imageSrc = '/mainlogo.webp';
-                      } else if (name.includes('child') || name.includes('teen') || name.includes('liana')) {
+                      } else if (name.includes('client') || name.includes('teen') || name.includes('liana')) {
                         imageSrc = '/kids.png';
                       }
                     }
@@ -464,7 +464,7 @@ const Guide = () => {
                         if (name.includes('irene') || name.includes('marium') || 
                             name.includes('doug') || name.includes('douglas') || 
                             name.includes('ashley') || name.includes('ash') || 
-                            name.includes('child') || name.includes('teen') ||
+                            name.includes('client') || name.includes('teen') ||
                             name.includes('sarah') || name.includes('liana')) return 'none';
                         return 'flex';
                       })(),

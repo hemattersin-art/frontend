@@ -7,25 +7,25 @@ export default function SupportFaq() {
     {
       title: "Care that feels safe",
       body:
-        "Every child deserves a space where their feelings are seen and understood. Our child psychologists create a gentle, non-judgmental environment where kids can open up freely and feel supported.",
+        "Every client deserves a space where their feelings are seen and understood. Our psychologists create a gentle, non-judgmental environment where kids can open up freely and feel supported.",
       image: "/mainlogo.webp",
     },
     {
-      title: "Guidance parents can trust",
+      title: "Guidance families can trust",
       body:
-        "We support parents with clear communication, practical tools, and expert guidance—so you never feel alone in understanding your child's emotions or navigating their well-being.",
+        "We support families with clear communication, practical tools, and expert guidance—so you never feel alone in understanding your client's emotions or navigating their well-being.",
       image: "/mainlogo.webp",
     },
     {
       title: "Expertise made simple",
       body:
-        "Our licensed child psychologists bring evidence-based care right to your home. Sessions are easy to access, child-friendly, and tailored to match your child's unique needs.",
+        "Our licensed psychologists bring evidence-based care right to your home. Sessions are easy to access, child-friendly, and tailored to match your client's unique needs.",
       image: "/mainlogo.webp",
     },
     {
       title: "Support at every stage",
       body:
-        "Whether it's early emotional struggles, learning challenges, behaviour changes, or big life transitions, our child counseling services are here to guide your family—one steady step at a time.",
+        "Whether it's early emotional struggles, learning challenges, behaviour changes, or big life transitions, our client counseling services are here to guide your family—one steady step at a time.",
       image: "/mainlogo.webp",
     },
   ];
@@ -219,7 +219,7 @@ export default function SupportFaq() {
         <p className="text-center md:text-center text-sm md:text-base lg:text-lg font-normal text-gray-700 leading-tight mt-4 md:mt-6">Our promise</p>
         <div className="max-w-full md:max-w-4xl mx-auto px-4">
         <h2 className="our-promise-title text-center md:text-center mt-4 md:mt-2 mb-8 md:mb-16 text-base md:text-xl lg:text-2xl" style={{ fontSize: '24px', fontWeight: 600, lineHeight: '1.1' }}>
-        Supporting You and Your Little One With Expert Child Counseling
+        Supporting You and Your Little One With Expert Client Counseling
         </h2>
         </div>
 
@@ -230,14 +230,14 @@ export default function SupportFaq() {
               {prevSrc && (
               <img
                   src={prevSrc}
-                  alt="Previous illustration of Little Care's child counseling promise"
+                  alt="Previous illustration of HeMatters's client counseling promise"
                   className={`absolute inset-0 w-full h-full object-contain rounded-[10px] transition-opacity duration-[1200ms] ease-in-out z-10 ${isImageTransitioning ? 'opacity-0' : 'opacity-100'}`}
                   style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '10px' }}
                 />
               )}
               <img
                 src={currentSrc}
-                alt="Illustration highlighting Little Care's child counseling promise"
+                alt="Illustration highlighting HeMatters's client counseling promise"
                 className={`relative w-full h-full object-contain rounded-[10px] transition-opacity duration-[1200ms] ease-in-out z-20 ${isImageTransitioning ? 'opacity-100' : 'opacity-100'}`}
                 style={{ width: '100%', height: '500px', objectFit: 'contain', borderRadius: '10px' }}
               />
@@ -417,7 +417,7 @@ export default function SupportFaq() {
                               idx === 0 ? '/ourpromise1.webp' :
                               item.image
                             }
-                            alt={`${item.title} – illustration supporting our child counseling promise`}
+                            alt={`${item.title} – illustration supporting our client counseling promise`}
                             fill
                             className="object-cover"
                             sizes="(max-width: 768px) calc(100vw - 48px), (max-width: 1024px) calc(100vw - 96px), 1200px"

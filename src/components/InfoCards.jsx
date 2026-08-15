@@ -8,18 +8,18 @@ export default function InfoCards({ cmsData = null, compact = false, hideIcons =
     {
       icon: "speech-bubble",
       iconColor: "purple",
-      title: "Connect with a Licensed Child Psychologist Online",
+      title: "Connect with a Licensed Psychologist Online",
       description:
-        "With online child counseling, parents can connect with a caring child psychologist who helps children talk through their feelings, handle anxiety or behaviour concerns, and develop healthy coping skills—right from home.",
+        "With online client counseling, families can connect with a caring psychologist who helps clients talk through their feelings, handle anxiety or behaviour concerns, and develop healthy coping skills—right from home.",
       cta: "Find a therapist",
       ctaLink: "/online-child-psychologist",
     },
     {
       icon: "pill",
       iconColor: "green",
-      title: "Understand Your Child's Needs with Online Assessment Support",
+      title: "Understand Your Client's Needs with Online Assessment Support",
       description:
-        "With child counseling online, families gain a clearer understanding of their child's strengths and challenges, including attention, learning, or emotional concerns, making it easier to choose the right next steps.",
+        "With client counseling online, families gain a clearer understanding of their client's strengths and challenges, including attention, learning, or emotional concerns, making it easier to choose the right next steps.",
       cta: "Book an assessment",
       ctaLink: "/free-assessment",
     },
@@ -28,8 +28,8 @@ export default function InfoCards({ cmsData = null, compact = false, hideIcons =
       iconColor: "blue",
       title: "Learn Practical Parenting Strategies with Online Parenting Counseling",
       description:
-        "With online parenting counseling, parents receive thoughtful guidance to manage behaviour, improve communication, and support their child's emotional growth with confidence, clarity, and consistency.",
-      cta: "Start parent coaching",
+        "With online parenting counseling, families receive thoughtful guidance to manage behaviour, improve communication, and support their client's emotional growth with confidence, clarity, and consistency.",
+      cta: "Start family coaching",
     },
   ];
 

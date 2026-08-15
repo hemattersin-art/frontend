@@ -80,13 +80,13 @@ export default function AboutStats() {
                 <StatBlock value="14,000+" label="Session hours completed with care" />
                 <StatBlock value="4,500 +" label="families" />
                 <StatBlock value="10,500+" label="individuals took their first step with us" />
-                <StatBlock value="90%" label=" of parents notices positive changes within months" />
+                <StatBlock value="90%" label=" of families notices positive changes within months" />
               </div>
 
               {/* Find Care Button */}
               <div className="mt-8 flex justify-center md:justify-start">
                 <button className="about-stats-button px-25 md:px-8 py-2 bg-[#1c331d] text-white font-medium rounded-full hover:bg-[#152a18] transition-colors duration-200 shadow-lg" style={{ letterSpacing: '-65px' }}>
-                  Find care that fits your child
+                  Find care that fits your client
                 </button>
               </div>
             </div>
@@ -95,7 +95,7 @@ export default function AboutStats() {
             <div className="relative order-2 md:order-2 h-[60vh] md:h-full">
               <Image
                 src="/Aboutus 2.webp"
-                alt="Child and family receiving mental health care and support from Little Care"
+                alt="Client and family receiving mental health care and support from HeMatters"
                 fill
                 className="object-cover"
                 sizes="(min-width: 768px) 50vw, 100vw"

@@ -62,9 +62,9 @@ const DEFAULT_DESKTOP_YOUTUBE_URL = "https://www.youtube.com/watch?v=RSge3l2uKSI
 /** Default carousel items (tablet/mobile) — same as original homepage. */
 const DEFAULT_PHOTOS = [
   { src: "https://www.youtube.com/watch?v=RSge3l2uKSI", alt: "Testimonial video", type: "video" },
-  { src: "/TESTIMONIALS 1.webp", alt: "Smiling parent and child", type: "image" },
+  { src: "/TESTIMONIALS 1.webp", alt: "Smiling family and client", type: "image" },
   {
-    text: "What I liked most is how the therapist involved us as parents. It didn't feel like therapy alone, it felt like teamwork. My child is opening up more every week.",
+    text: "What I liked most is how the therapist involved us as families. It didn't feel like therapy alone, it felt like teamwork. My client is opening up more every week.",
     author: "Father of a 10-year-old",
     bgImage: "/Our promise bg1.webp",
     gradient: "linear-gradient(135deg, #E6F5EC 0%, #D4EDE0 50%, #C8E8D5 100%)",
@@ -78,18 +78,18 @@ const DEFAULT_PHOTOS = [
     gradient: "linear-gradient(135deg, #ECEBFF 0%, #E0DEFF 50%, #D4D2FF 100%)",
     type: "text",
   },
-  { src: "/TESTIMONIALS 3.webp", alt: "Happy child", type: "image" },
+  { src: "/TESTIMONIALS 3.webp", alt: "Happy client", type: "image" },
   {
-    text: "I was a person who used to get angry at my kid for every little thing. Through better parenting coaching I started becoming a better parent and a better person.",
-    author: "Parent of an 8-year-old",
+    text: "I was a person who used to get angry at my kid for every little thing. Through better parenting coaching I started becoming a better family and a better person.",
+    author: "Family of an 8-year-old",
     bgImage: "/Our promise bg3.webp",
     gradient: "linear-gradient(135deg, #FFF5E6 0%, #FFEED6 50%, #FFE7C8 100%)",
     type: "text",
   },
   { src: "/TESTIMONIALS 4.webp", alt: "Family moment", type: "image" },
   {
-    text: "Little Care has been such a gentle support for our family. My daughter used to struggle with focus and big emotions, but after a few sessions, I can see how much more confident she feels. The therapists truly understand children.",
-    author: "Parent of a 9-year-old",
+    text: "HeMatters has been such a gentle support for our family. My daughter used to struggle with focus and big emotions, but after a few sessions, I can see how much more confident she feels. The therapists truly understand clients.",
+    author: "Family of a 9-year-old",
     bgImage: "/Our promise bg4.webp",
     gradient: "linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 50%, #D1E9FF 100%)",
     type: "text",
@@ -101,12 +101,12 @@ const DEFAULT_PHOTOS = [
 const DEFAULT_DESKTOP_GRID = {
   col1: {
     src: "/testimonial2.PNG",
-    alt: "Collage of parents and children sharing their counseling experience",
+    alt: "Collage of families and clients sharing their counseling experience",
   },
   col2: [
     {
       quote:
-        "What I liked most is how the therapist involved us as parents. It didn't feel like therapy alone, it felt like teamwork. My child is opening up more every week.",
+        "What I liked most is how the therapist involved us as families. It didn't feel like therapy alone, it felt like teamwork. My client is opening up more every week.",
       author: "Father of a 10-year-old",
       bg: "/Our promise bg1.webp",
       quoteClassName: "p1",
@@ -122,14 +122,14 @@ const DEFAULT_DESKTOP_GRID = {
   col3: {
     topImage: {
       src: "/testimonial3.PNG",
-      alt: "Mother and child smiling after counseling session",
+      alt: "Mother and client smiling after counseling session",
     },
   },
   col4: {
     textCard: {
       quote:
-        "I was a person who used to get angry at my kid for every little thing. Through better parenting coaching I started becoming a better parent and a better person.",
-      author: "Parent of an 8-year-old",
+        "I was a person who used to get angry at my kid for every little thing. Through better parenting coaching I started becoming a better family and a better person.",
+      author: "Family of an 8-year-old",
       bg: "/Our promise bg3.webp",
     },
     bottomImage: {
@@ -140,12 +140,12 @@ const DEFAULT_DESKTOP_GRID = {
   col5: {
     topImage: {
       src: "/testimonial5.PNG",
-      alt: "Parents and child together after counseling support",
+      alt: "Families and client together after counseling support",
     },
     textCard: {
       quote:
-        "Little Care has been such a gentle support for our family. My daughter used to struggle with focus and big emotions, but after a few sessions, I can see how much more confident she feels. The therapists truly understand children.",
-      author: "Parent of a 9-year-old",
+        "HeMatters has been such a gentle support for our family. My daughter used to struggle with focus and big emotions, but after a few sessions, I can see how much more confident she feels. The therapists truly understand clients.",
+      author: "Family of a 9-year-old",
       bg: "/Our promise bg4.webp",
     },
   },
@@ -170,7 +170,7 @@ export default function Testimonials({
   const desktopGrid = desktopGridProp ?? DEFAULT_DESKTOP_GRID;
   const resolvedEyebrow = eyebrowText ?? "Testimonials";
   const resolvedHeadingLine1 = headingLine1 ?? "What Families Are Saying About Our";
-  const resolvedHeadingLine2 = headingLine2 === undefined ? "Child Counseling Support" : headingLine2;
+  const resolvedHeadingLine2 = headingLine2 === undefined ? "Client Counseling Support" : headingLine2;
   const HeadingTag = headingTag === "h3" ? "h3" : "h2";
 
   const scrollContainerRef = useRef(null);

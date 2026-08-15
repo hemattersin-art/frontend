@@ -737,16 +737,16 @@ export default function DoctorsPage() {
                   <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Category</span>
                   <p className="mt-1">{specialistCategoryLabel(selectedDoctor)}</p>
                 </div>
-                {isChildSpecialistProfile(selectedDoctor) && selectedDoctor.child_specialist_pricing?.initial && (
+                {isChildSpecialistProfile(selectedDoctor) && selectedDoctor.specialist_pricing?.initial && (
                   <div className="space-y-3">
                     <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Initial session</p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {[
-                        ['parent_only', 'Parent only'],
-                        ['child_only', 'Child only'],
+                        ['adult_only', 'Family only'],
+                        ['adult_only', 'Client only'],
                         ['family', 'Family'],
                       ].map(([key, label]) => {
-                        const cell = selectedDoctor.child_specialist_pricing.initial[key];
+                        const cell = selectedDoctor.specialist_pricing.initial[key];
                         const price = cell?.price;
                         return (
                           <div key={key} className="bg-white border border-slate-200 rounded-lg p-3 text-sm">
@@ -761,7 +761,7 @@ export default function DoctorsPage() {
                         );
                       })}
                     </div>
-                    {selectedDoctor.child_specialist_pricing?.followUpPackages && (
+                    {selectedDoctor.specialist_pricing?.followUpPackages && (
                       <p className="text-xs text-slate-600 pt-1">
                         Follow-up package tiers (1 / 3 / 6 / 9 / 12 sessions) are configured; open{' '}
                         <span className="font-medium">Edit Profile</span> for the full grid and synced package rows.
@@ -771,8 +771,8 @@ export default function DoctorsPage() {
                 )}
                 {!isChildSpecialistProfile(selectedDoctor) && (
                   <p className="text-sm text-slate-600">
-                    Uses standard individual and multi-session packages. To use child specialist initial + follow-up plans,
-                    open Edit and set <span className="font-medium">Child specialist</span>.
+                    Uses standard individual and multi-session packages. To use client specialist initial + follow-up plans,
+                    open Edit and set <span className="font-medium">Client specialist</span>.
                   </p>
                 )}
               </div>

@@ -39,8 +39,6 @@ export default function AdminEventsPage() {
     event_slug: '',
     first_name: '',
     last_name: '',
-    child_name: 'Not provided',
-    child_age: 0,
     password: '',
   });
 
@@ -101,8 +99,6 @@ export default function AdminEventsPage() {
       event_slug: selectedRow.event_slug || '',
       first_name: first,
       last_name: last,
-      child_name: 'Not provided',
-      child_age: 0,
       password: '',
     });
     setAddClientRow(selectedRow);
@@ -118,8 +114,6 @@ export default function AdminEventsPage() {
       event_slug: selectedRow.event_slug || '',
       first_name: first,
       last_name: last,
-      child_name: 'Not provided',
-      child_age: 0,
       password: '',
     });
     setAddClientRow(selectedRow);
@@ -190,9 +184,7 @@ export default function AdminEventsPage() {
         first_name: clientForm.first_name,
         last_name: clientForm.last_name,
         phone_number: `${addClientRow.country_code || ''}${addClientRow.phone || ''}`.trim(),
-        child_name: clientForm.child_name || 'Not provided',
-        child_age: Number(clientForm.child_age || 0),
-      });
+        });
 
       setAddClientRow(null);
       setMessage('Client created and assigned to selected event.');
@@ -556,14 +548,7 @@ export default function AdminEventsPage() {
                       {eventOptions.map((o) => <option key={o.slug} value={o.slug}>{o.title} ({o.slug})</option>)}
                     </select>
                   </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Child name</label>
-                    <input className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" value={clientForm.child_name} onChange={(e) => setClientForm((p) => ({ ...p, child_name: e.target.value }))} />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Child age</label>
-                    <input className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" type="number" min="0" value={clientForm.child_age} onChange={(e) => setClientForm((p) => ({ ...p, child_age: e.target.value }))} />
-                  </div>
+
                   <div className="md:col-span-2">
                     <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Password</label>
                     <input className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm bg-white" placeholder="Minimum 8 characters" type="password" value={clientForm.password} onChange={(e) => setClientForm((p) => ({ ...p, password: e.target.value }))} />

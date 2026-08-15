@@ -154,7 +154,7 @@ export default function PsychologistSettings() {
         console.error('Error fetching Google events:', error);
       }
       
-      // 2. Fetch Little Care sessions (your platform bookings)
+      // 2. Fetch HeMatters sessions (your platform bookings)
       let littleCareEvents = [];
       try {
         const sessionsData = await psychologistApi.getSessions();
@@ -173,7 +173,7 @@ export default function PsychologistSettings() {
             endDateTime.setHours(endDateTime.getHours() + 1);
             
             return {
-              summary: `Little Care - ${session.client_name || 'Client'}`,
+              summary: `HeMatters - ${session.client_name || 'Client'}`,
               start: {
                 dateTime: `${session.scheduled_date}T${session.scheduled_time}`
               },
@@ -189,7 +189,7 @@ export default function PsychologistSettings() {
             };
           });
       } catch (error) {
-        console.error('Error fetching Little Care sessions:', error);
+        console.error('Error fetching HeMatters sessions:', error);
       }
       
       // Combine both sources
@@ -344,7 +344,7 @@ export default function PsychologistSettings() {
   };
   
   const getEventColor = (summary, source) => {
-    // Little Care events are always green
+    // HeMatters events are always green
     if (source === 'little_care') {
       return 'bg-green-100 border-green-400 text-green-900';
     }
@@ -675,7 +675,7 @@ export default function PsychologistSettings() {
                   value={profile.area_of_expertise}
                   onChange={handleInputChange}
                   className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-[#3f2e73] focus:border-[#3f2e73]"
-                  placeholder="e.g., Child Psychology, Family Therapy, Anxiety Disorders"
+                  placeholder="e.g., Client Psychology, Family Therapy, Anxiety Disorders"
                 />
                 <p className="mt-1 text-xs text-gray-500">Separate multiple areas with commas</p>
               </div>
@@ -710,7 +710,7 @@ export default function PsychologistSettings() {
               <div className="flex items-start">
                 <div className="flex-1">
                   <p className="text-sm text-gray-700 mb-4">
-                    Connect your Google Calendar to automatically prevent double bookings. When you have sessions booked on other platforms (BetterHelp, Talkspace, etc.), those time slots will be automatically blocked on Little Care.
+                    Connect your Google Calendar to automatically prevent double bookings. When you have sessions booked on other platforms (BetterHelp, Talkspace, etc.), those time slots will be automatically blocked on HeMatters.
                   </p>
                   
                   {isCalendarConnected ? (
@@ -928,7 +928,7 @@ export default function PsychologistSettings() {
                                       ? 'bg-green-200 text-green-900' 
                                       : 'bg-white/50'
                                   }`}>
-                                    {event.source === 'little_care' ? 'Little Care' : 'External'}
+                                    {event.source === 'little_care' ? 'HeMatters' : 'External'}
                                   </span>
                                 </div>
                               </div>

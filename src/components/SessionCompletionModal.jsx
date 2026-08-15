@@ -153,7 +153,7 @@ export default function SessionCompletionModal({
               <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3" role="heading" aria-level={2}>
                 Session
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">Client</p>
                   <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900 flex items-center gap-2">
@@ -161,12 +161,7 @@ export default function SessionCompletionModal({
                     {session.client?.first_name} {session.client?.last_name}
                   </div>
                 </div>
-                <div>
-                  <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">Child</p>
-                  <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900">
-                    {session.client?.child_name || "—"} {session.client?.child_age ? `(${session.client.child_age}y)` : ""}
-                  </div>
-                </div>
+
                 <div>
                   <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">Date & time</p>
                   <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900">

@@ -165,7 +165,7 @@ export default function AdminBookNextPackageSessionModal({ isOpen, onClose, sess
   const clientName = session?.client
     ? (() => {
         const c = normRel(session.client);
-        return c ? `${(c.first_name || '').trim()} ${(c.last_name || '').trim()}`.trim() || c.child_name || '—' : '—';
+        return c ? `${(c.first_name || '').trim()} ${(c.last_name || '').trim()}`.trim() || '—' : '—';
       })()
     : '—';
   const psychologistName = session?.psychologist

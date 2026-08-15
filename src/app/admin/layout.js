@@ -264,11 +264,11 @@ export default function AdminLayout({ children }) {
             <a 
               href="/admin"
               className="hover:opacity-80 transition-opacity cursor-pointer"
-              aria-label="Little Care - Go to admin dashboard"
+              aria-label="HeMatters - Go to admin dashboard"
             >
               <img 
                 src="/mainlogo.webp"
-                alt="Little Care"
+                alt="HeMatters"
                 width={120}
                 height={40}
                 className="object-contain"
@@ -376,7 +376,7 @@ export default function AdminLayout({ children }) {
               >
                 {isSidebarOpen ? <PanelLeftClose className="h-4 w-4" /> : <PanelLeft className="h-4 w-4" />}
               </button>
-            <h6>Little Care Admin Panel</h6>
+            <h6>HeMatters Admin Panel</h6>
             </div>
             <div className="flex items-center space-x-4">
               {user && (
@@ -391,7 +391,7 @@ export default function AdminLayout({ children }) {
 
         {/* Page content - Add padding-top to account for fixed header */}
         <main className="lg:pt-16">
-          {children}
+          { children }
         </main>
       </div>
 

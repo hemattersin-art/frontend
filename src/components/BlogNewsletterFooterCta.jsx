@@ -69,7 +69,7 @@ export default function BlogNewsletterFooterCta() {
         return;
       }
       const text = encodeURIComponent(
-        `Hi! I'd like to subscribe to the Little Care newsletter.\n\nEmail: ${trimmed}\n\nI agree to receive the newsletter. I understand Little Care sends at most one email per month.`
+        `Hi! I'd like to subscribe to the HeMatters newsletter.\n\nEmail: ${trimmed}\n\nI agree to receive the newsletter. I understand HeMatters sends at most one email per month.`
       );
       window.open(`https://wa.me/${WA_NEWSLETTER}?text=${text}`, "_blank", "noopener,noreferrer");
       setStatus("sent");

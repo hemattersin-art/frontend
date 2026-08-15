@@ -45,10 +45,10 @@ export default function Hero() {
               </div>
               
               <h1 className="hero-title mt-4 text-4xl md:text-5xl lg:text-6xl font-medium break-words" style={{ color: '#2C1A4A', fontWeight: 600}}>
-                Your Partner in <br /> Child Counseling <br /> & Parenting Support
+                Your Partner in <br /> Client Counseling <br /> & Parenting Support
               </h1>
               <p className="hero-description p1 mt-6 md:mt-6 text-base md:text-lg">
-                 Connect with a trusted child psychologist online for gentle, child-friendly counselling from the comfort of your home, helping your child feel safe, supported, and understood without the stress of travel.
+                 Connect with a trusted psychologist online for gentle, child-friendly counselling from the comfort of your home, helping your client feel safe, supported, and understood without the stress of travel.
               </p>
               <div className="hero-buttons mt-6 md:mt-8 flex flex-col items-center gap-4 sm:flex-row sm:gap-6 sm:justify-start">
                 <button
@@ -94,7 +94,7 @@ export default function Hero() {
               <div className="relative w-full hero-image-box overflow-hidden flex items-end" style={{ minHeight: 'auto', border: 'none', outline: 'none', boxShadow: 'none' }}>
                 <Image
                   src="/hee.webp"
-                  alt="Hero illustration of a child with a parent during online counseling"
+                  alt="Hero illustration of a client with a family during online counseling"
                   fill
                   className="hero-mobile-image object-bottom w-full h-full"
                   sizes="100vw"
@@ -110,7 +110,7 @@ export default function Hero() {
               <div className="hero-image-box absolute inset-0 flex items-end justify-center" style={{ border: 'none', outline: 'none', boxShadow: 'none' }}>
                 <Image
                   src="/hee.webp"
-                  alt="Hero illustration showing Little Care’s child counseling and parent support"
+                  alt="Hero illustration showing HeMatters’s client counseling and family support"
                   fill
                   className="object-contain object-bottom"
                   sizes="55vw"

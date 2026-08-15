@@ -321,7 +321,7 @@ export default function Messages({ isOpen, onClose, session = null }) {
     if (user?.role === 'client') {
       return `Session: ${formatDate(conversation.session?.scheduled_date)}`;
     } else {
-      return `Child: ${conversation.client?.child_name} (${conversation.client?.child_age} years)`;
+      return `Session: ${formatDate(conversation.session?.scheduled_date)}`;
     }
   };
 

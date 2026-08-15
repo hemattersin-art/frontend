@@ -45,9 +45,9 @@ export default function SessionNotesModal({
               </p>
             </div>
             <div>
-              <label className="text-sm font-medium text-gray-700">Child</label>
+              <label className="text-sm font-medium text-gray-700">Client</label>
               <p className="text-sm text-gray-900">
-                {session.client?.child_name} ({session.client?.child_age} years)
+                 ( years)
               </p>
             </div>
             <div>

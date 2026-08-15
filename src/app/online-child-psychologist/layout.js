@@ -1,11 +1,11 @@
 export const metadata = {
-  title: "Find Child Psychologists Online | Little Care",
+  title: "Find Psychologists Online | HeMatters",
   description:
-    "Browse trusted child psychologists at Little Care. Compare experience, specialties, and pricing to find the right therapist for your child.",
+    "Browse trusted psychologists at HeMatters. Compare experience, specialties, and pricing to find the right therapist for your client.",
   openGraph: {
-    title: "Find Child Psychologists Online | Little Care",
+    title: "Find Psychologists Online | HeMatters",
     description:
-      "Browse trusted child psychologists at Little Care. Compare experience, specialties, and pricing to find the right therapist for your child.",
+      "Browse trusted psychologists at HeMatters. Compare experience, specialties, and pricing to find the right therapist for your client.",
     type: "website",
     url: "https://www.little.care/online-child-psychologist",
     images: [
@@ -13,15 +13,15 @@ export const metadata = {
         url: "https://www.little.care/favicon.png",
         width: 1200,
         height: 630,
-        alt: "Little Care logo",
+        alt: "HeMatters logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Find Child Psychologists Online | Little Care",
+    title: "Find Psychologists Online | HeMatters",
     description:
-      "Browse trusted child psychologists at Little Care. Compare experience, specialties, and pricing to find the right therapist for your child.",
+      "Browse trusted psychologists at HeMatters. Compare experience, specialties, and pricing to find the right therapist for your client.",
     images: ["https://www.little.care/favicon.png"],
   },
   alternates: {

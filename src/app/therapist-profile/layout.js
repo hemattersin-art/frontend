@@ -4,13 +4,13 @@ import React from 'react';
 // Note: Dynamic metadata based on ?doctor= query param will be handled client-side
 // since Next.js layouts don't have access to searchParams
 export const metadata = {
-  title: "Child Psychologist Profile | Little Care",
+  title: "Psychologist Profile | HeMatters",
   description:
-    "View details of a Little Care child psychologist, including experience, specialization, and available online counseling slots.",
+    "View details of a HeMatters psychologist, including experience, specialization, and available online counseling slots.",
   openGraph: {
-    title: "Child Psychologist Profile | Little Care",
+    title: "Psychologist Profile | HeMatters",
     description:
-      "View details of a Little Care child psychologist, including experience, specialization, and available online counseling slots.",
+      "View details of a HeMatters psychologist, including experience, specialization, and available online counseling slots.",
     type: "profile",
     url: "https://www.little.care/therapist-profile",
     images: [
@@ -18,15 +18,15 @@ export const metadata = {
         url: "https://www.little.care/favicon.png",
         width: 1200,
         height: 630,
-        alt: "Little Care logo",
+        alt: "HeMatters logo",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Child Psychologist Profile | Little Care",
+    title: "Psychologist Profile | HeMatters",
     description:
-      "View details of a Little Care child psychologist, including experience, specialization, and available online counseling slots.",
+      "View details of a HeMatters psychologist, including experience, specialization, and available online counseling slots.",
     images: ["https://www.little.care/favicon.png"],
   },
   alternates: {

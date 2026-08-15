@@ -9,6 +9,7 @@ export default function WhatsAppWidgetWrapper() {
   // Hide WhatsApp widget on admin, superadmin, finance, and psychologist dashboard pages
   // Keep it on user dashboard pages (profile) and all public pages
   const shouldHide = 
+    pathname === '/' ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/superadmin') ||
     pathname.startsWith('/finance') ||

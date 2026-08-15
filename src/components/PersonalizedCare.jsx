@@ -163,10 +163,10 @@ export default function PersonalizedCare() {
         {/* Header Section */}
         <div className="text-center max-w-4xl mx-auto px-4 personalized-care-header" style={{ marginTop: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0 }}>
           <h2 className="personalized-care-heading mb-0 mx-auto text-lg md:text-2xl lg:text-3xl" style={{ fontSize: '24px', fontWeight: 600, marginTop: 0, marginBottom: 0, lineHeight: '1.1' }}>
-            The care your child needs,<br className="hidden md:inline" /> whenever you need it
+            The care your client needs,<br className="hidden md:inline" /> whenever you need it
           </h2>
           <p className="p1 text-sm md:text-base lg:text-lg max-w-3xl mx-auto personalized-care-description" style={{ marginTop: '12px', marginBottom: 0, paddingBottom: 0, paddingTop: 0 }}>
-            Wherever you are, Little Care offers a safe space with trusted child psychologists and gentle child counseling whenever you need it.
+            Wherever you are, HeMatters offers a safe space with trusted psychologists and gentle client counseling whenever you need it.
           </p>
         </div>
 
@@ -176,7 +176,7 @@ export default function PersonalizedCare() {
           <div className="w-full max-w-[380px] sm:max-w-[480px] md:max-w-[550px] h-[190px] sm:h-[270px] md:h-[350px] rounded-2xl overflow-hidden mx-auto md:hidden personalized-care-image-container" style={{ marginTop: '70px', marginBottom: '40px', paddingTop: 0, paddingBottom: 0 }}>
             <Image
               src="/Little Hope.webp"
-              alt="Illustration of a child and parent receiving personalized emotional care"
+              alt="Illustration of a client and family receiving personalized emotional care"
               width={1000}
               height={667}
               className="w-full h-full object-contain"
@@ -188,7 +188,7 @@ export default function PersonalizedCare() {
           <div className="hidden md:block w-full max-w-[550px] lg:max-w-[800px] xl:max-w-[1000px] rounded-2xl overflow-hidden mx-auto personalized-care-image-container" style={{ marginTop: '96px', marginBottom: '96px', paddingTop: 0, paddingBottom: 0 }}>
             <Image
               src="/Little Hope lap.webp"
-              alt="Desktop illustration of Little Care’s child counseling and parent support"
+              alt="Desktop illustration of HeMatters’s client counseling and family support"
               width={1000}
               height={667}
               className="w-full h-auto object-contain"

@@ -24,7 +24,7 @@ export default function SessionsFilterTable({
 }) {
   const [selectedRows, setSelectedRows] = useState(new Set())
 
-  // No filtering - use sessions directly (filtering is handled by parent component via dateRange)
+  // No filtering - use sessions directly (filtering is handled by family component via dateRange)
   const filteredData = useMemo(() => {
     return sessions
   }, [sessions])
@@ -157,11 +157,7 @@ export default function SessionsFilterTable({
                       <div className="text-sm text-gray-900">
                         {session.client?.first_name} {session.client?.last_name}
                       </div>
-                      {session.client?.child_name && (
-                        <div className="text-xs text-gray-500">
-                          Child: {session.client.child_name} ({session.client.child_age} years)
-                        </div>
-                      )}
+                      
                     </TableCell>
                     <TableCell>
                       {session.session_type === 'free_assessment' ? (

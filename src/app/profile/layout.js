@@ -324,7 +324,7 @@ export default function ProfileLayout({ children }) {
           <div className="flex items-center shrink-0" style={{ maxHeight: '24px' }}>
             <img 
               src="/mainlogo.webp" 
-              alt="Little Care Logo" 
+              alt="HeMatters Logo" 
               className="w-auto hover:opacity-80 transition-opacity object-contain"
               style={{ height: '24px', maxHeight: '24px' }}
             />
@@ -340,7 +340,7 @@ export default function ProfileLayout({ children }) {
         {/* Page content */}
         <main className="lg:pt-24 relative min-h-[calc(100vh-6rem)]">
           <div className="relative min-h-full">
-            {children}
+            { children }
           </div>
         </main>
       </div>

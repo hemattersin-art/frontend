@@ -115,7 +115,7 @@ export default function NewCareerPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Title *</label>
-              <input type="text" value={form.title} onChange={(e) => set('title', e.target.value)} required className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3f2e73] focus:border-transparent text-sm" placeholder="e.g. Child Psychologist" />
+              <input type="text" value={form.title} onChange={(e) => set('title', e.target.value)} required className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#3f2e73] focus:border-transparent text-sm" placeholder="e.g. Psychologist" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Slug (optional)</label>

@@ -1,10 +1,10 @@
 'use client';
 
-/** Default follow-up tier shown on child specialist profile booking UI */
+/** Default follow-up tier shown on client specialist profile booking UI */
 export const DEFAULT_CHILD_SPEC_FU_TIER = '3';
 
 /**
- * Themed session-count select for child specialist follow-up rows (Little Care purple palette).
+ * Themed session-count select for client specialist follow-up rows (HeMatters purple palette).
  * @param {boolean} [compact] — tighter padding/height for dense follow-up rows
  */
 export default function ChildSpecSessionSelect({ value, onChange, ariaLabel, options, compact = false }) {

@@ -120,7 +120,7 @@ export default function PsychologistLayout({ children }) {
             <a 
               href="/psychologist"
               className="hover:opacity-80 transition-opacity cursor-pointer"
-              aria-label="Little Care - Go to psychologist dashboard"
+              aria-label="HeMatters - Go to psychologist dashboard"
               onClick={() => {
                 if (typeof window !== 'undefined' && window.innerWidth < 1024) {
                   setIsSidebarOpen(false);
@@ -129,7 +129,7 @@ export default function PsychologistLayout({ children }) {
             >
               <img 
                 src="/mainlogo.webp"
-                alt="Little Care"
+                alt="HeMatters"
                 width={120}
                 height={40}
                 className="object-contain"
@@ -187,11 +187,11 @@ export default function PsychologistLayout({ children }) {
             <a 
               href="/psychologist"
               className="hover:opacity-80 transition-opacity cursor-pointer"
-              aria-label="Little Care - Go to psychologist dashboard"
+              aria-label="HeMatters - Go to psychologist dashboard"
             >
               <img 
                 src="/mainlogo.webp"
-                alt="Little Care"
+                alt="HeMatters"
                 width={120}
                 height={40}
                 className="object-contain"
@@ -253,7 +253,7 @@ export default function PsychologistLayout({ children }) {
 
         {/* Page content - Add padding-top to account for fixed header */}
         <main className="pt-24 lg:pt-24">
-          {children}
+          { children }
         </main>
       </div>
     </div>

@@ -279,8 +279,7 @@ export default function AssessmentSessionsPage() {
           groupKeys.map(key => {
             const group = groupedAssessments[key];
             const isExpanded = expandedGroups.has(key);
-            const clientName = group.client?.child_name || 
-              `${group.client?.first_name || ''} ${group.client?.last_name || ''}`.trim() || 
+            const clientName = `${group.client?.first_name || ''} ${group.client?.last_name || ''}`.trim() || 
               'Unknown Client';
             return (
               <div key={key} className="bg-white rounded-lg shadow-sm border overflow-hidden">
@@ -460,8 +459,7 @@ export default function AssessmentSessionsPage() {
                   <div>
                     <span className="text-gray-600">Name:</span>
                     <span className="ml-2 font-medium text-gray-800">
-                      {selectedSession.client?.child_name || 
-                       `${selectedSession.client?.first_name || ''} ${selectedSession.client?.last_name || ''}`.trim() || 
+                      {`${selectedSession.client?.first_name || ''} ${selectedSession.client?.last_name || ''}`.trim() || 
                        'N/A'}
                     </span>
                   </div>

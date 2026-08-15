@@ -355,7 +355,7 @@ const BlogEditorWix = forwardRef(function BlogEditorWix({
                       className={styles.settingsInput}
                       value={blog.focus_keyword ?? ''}
                       onChange={(e) => onChange({ ...blog, focus_keyword: e.target.value })}
-                      placeholder="e.g. child psychology"
+                      placeholder="e.g. client psychology"
                     />
                   </div>
                   <div className={styles.settingsSection}>

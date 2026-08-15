@@ -52,15 +52,15 @@ export default function GuideModal({ open, onClose, defaultCategory = null }) {
   const options = [
     {
       key: 'counselling',
-      title: "Child Counseling",
+      title: "Client Counseling",
       description: "A safe space for your kids to express & grow.",
-      image: "/Child Counseling.webp",
+      image: "/Client Counseling.webp",
     },
     {
       key: 'assessments',
-      title: "Child Assessment",
-      description: "Find your child's needs & strengths to grow.",
-      image: "/Child Assessment.webp",
+      title: "Client Assessment",
+      description: "Find your client's needs & strengths to grow.",
+      image: "/Client Assessment.webp",
     },
     {
       key: 'better-parenting',
@@ -78,7 +78,7 @@ export default function GuideModal({ open, onClose, defaultCategory = null }) {
 
   const counsellingCategoryHeadings = {
     emotional: 'Emotional & Mental Health',
-    development: 'Child Development & Learning',
+    development: 'Client Development & Learning',
     behaviour: 'Behaviour & Confidence Building',
     stress: 'Stress & Academic Support',
     trauma: 'Trauma & Healing'

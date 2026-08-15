@@ -166,7 +166,7 @@ export default function CounsellingServiceForm({
                 type="text"
                 value={formData.seo_title}
                 onChange={(e) => handleInputChange('seo_title', e.target.value)}
-                placeholder="e.g., Depression Counselling - Little Care"
+                placeholder="e.g., Depression Counselling - HeMatters"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#593494]"
               />
             </div>
@@ -195,7 +195,7 @@ export default function CounsellingServiceForm({
                 type="text"
                 value={formData.hero_title}
                 onChange={(e) => handleInputChange('hero_title', e.target.value)}
-                placeholder="e.g., Depression Counselling for Children"
+                placeholder="e.g., Depression Counselling for Clients"
                 className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#593494]"
                 required
               />
@@ -441,7 +441,7 @@ export default function CounsellingServiceForm({
                       type="text"
                       value={testimonial.by}
                       onChange={(e) => handleArrayItemUpdate('testimonials', index, 'by', e.target.value)}
-                      placeholder="e.g., Sarah M., Parent of 8-year-old"
+                      placeholder="e.g., Sarah M., Family of 8-year-old"
                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#593494]"
                     />
                   </div>

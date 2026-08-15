@@ -418,8 +418,7 @@ export default function MessagesPage({ session = null }) {
     if (user?.role === 'client') {
       return `Session: ${formatDate(conversation.session?.scheduled_date)}`;
     } else {
-      const age = conversation.client?.child_age;
-      return `Child: ${conversation.client?.child_name || '—'} (${(age != null && age !== '' && String(age).toLowerCase() !== 'pending') ? `${age} years` : 'null'})`;
+      return `Session: ${formatDate(conversation.session?.scheduled_date)}`;
     }
   };
 

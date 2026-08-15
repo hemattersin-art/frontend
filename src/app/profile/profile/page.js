@@ -10,9 +10,7 @@ export default function ProfilePage() {
     last_name: '',
     phone_number: '',
     country_code: '+91',
-    child_name: '',
-    child_age: ''
-  });
+    });
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [profileSaveMsg, setProfileSaveMsg] = useState("");
   const [isDataLoaded, setIsDataLoaded] = useState(false);
@@ -40,22 +38,16 @@ export default function ProfilePage() {
         
         // Filter out default/placeholder values when loading form
         const invalidValues = ['Pending', 'pending', 'Update', 'update'];
-        const childName = profile.child_name && !invalidValues.includes(profile.child_name) 
-          ? profile.child_name 
-          : '';
+        
         // Filter out default age value (1) - treat it as empty/cleared
-        const childAge = profile.child_age && profile.child_age !== 1 && profile.child_age !== null
-          ? String(profile.child_age) 
-          : '';
+        const childAge = '';
         
         setProfileForm({
           first_name: profile.first_name || '',
           last_name: profile.last_name || '',
           phone_number: phoneNumberOnly,
           country_code: countryCode,
-          child_name: childName,
-          child_age: childAge
-        });
+          });
         setIsDataLoaded(true);
         return;
       }
@@ -81,22 +73,16 @@ export default function ProfilePage() {
           
           // Filter out default/placeholder values when loading form
           const invalidValues = ['Pending', 'pending', 'Update', 'update'];
-          const childName = profileData.child_name && !invalidValues.includes(profileData.child_name) 
-            ? profileData.child_name 
-            : '';
+          
           // Filter out default age value (1) - treat it as empty/cleared
-          const childAge = profileData.child_age && profileData.child_age !== 1 && profileData.child_age !== null
-            ? String(profileData.child_age) 
-            : '';
+          const childAge = '';
           
           setProfileForm({
             first_name: profileData.first_name || '',
             last_name: profileData.last_name || '',
             phone_number: phoneNumberOnly,
             country_code: countryCode,
-            child_name: childName,
-            child_age: childAge
-          });
+            });
         }
       } catch (error) {
         console.error('Error fetching profile:', error);
@@ -139,23 +125,7 @@ export default function ProfilePage() {
         updatePayload.last_name = profileForm.last_name.trim() || '';
       }
       
-      // Handle child_name - allow clearing by sending empty string or default
-      // If field is empty/cleared, send empty string to clear it (backend will handle default if needed)
-      if (profileForm.child_name !== undefined && profileForm.child_name !== null) {
-        updatePayload.child_name = profileForm.child_name.trim() || '';
-      }
-      
-      // Handle child_age - allow clearing by sending null
-      // If field is empty/cleared, send null to clear it
-      if (profileForm.child_age !== undefined && profileForm.child_age !== null && profileForm.child_age !== '' && profileForm.child_age !== '0') {
-        const ageValue = Number(profileForm.child_age);
-        if (!isNaN(ageValue) && ageValue > 0) {
-          updatePayload.child_age = ageValue;
-        }
-      } else if (profileForm.child_age === '' || profileForm.child_age === null || profileForm.child_age === '0') {
-        // Explicitly clear child_age by sending null
-        updatePayload.child_age = null;
-      }
+
 
       await clientApi.updateProfile(updatePayload);
 
@@ -180,22 +150,13 @@ export default function ProfilePage() {
         
         // Filter out default/placeholder values when loading form
         const invalidValues = ['Pending', 'pending', 'Update', 'update'];
-        const childName = refreshedProfile.child_name && !invalidValues.includes(refreshedProfile.child_name) 
-          ? refreshedProfile.child_name 
-          : '';
-        // Filter out default age value (1) - treat it as empty/cleared
-        const childAge = refreshedProfile.child_age && refreshedProfile.child_age !== 1 && refreshedProfile.child_age !== null
-          ? String(refreshedProfile.child_age) 
-          : '';
         
         setProfileForm({
           first_name: refreshedProfile.first_name || '',
           last_name: refreshedProfile.last_name || '',
           phone_number: phoneNumberOnly,
           country_code: countryCode,
-          child_name: childName,
-          child_age: childAge
-        });
+          });
       }
       setProfileSaveMsg('Profile saved successfully.');
     } catch (err) {
@@ -306,45 +267,7 @@ export default function ProfilePage() {
           </p>
         </div>
 
-        {hasRole('client') && (
-          <div className="border-t pt-6">
-            <h6 className="text-gray-900 mb-4">Child Information (Optional)</h6>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Child Name
-                </label>
-                <input
-                  type="text"
-                  name="child_name"
-                  value={profileForm.child_name}
-                  onChange={handleProfileInputChange}
-                  className="w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 border-gray-300"
-                  style={{ '--tw-ring-color': '#3f2e73' }}
-                  onFocus={(e) => { e.currentTarget.style.borderColor = '#3f2e73'; e.currentTarget.style.boxShadow = '0 0 0 2px rgba(63, 46, 115, 0.2)'; }}
-                  onBlur={(e) => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.boxShadow = ''; }}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Child Age
-                </label>
-                <input
-                  type="number"
-                  name="child_age"
-                  min="1"
-                  max="18"
-                  value={profileForm.child_age}
-                  onChange={handleProfileInputChange}
-                  className="w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 border-gray-300"
-                  style={{ '--tw-ring-color': '#3f2e73' }}
-                  onFocus={(e) => { e.currentTarget.style.borderColor = '#3f2e73'; e.currentTarget.style.boxShadow = '0 0 0 2px rgba(63, 46, 115, 0.2)'; }}
-                  onBlur={(e) => { e.currentTarget.style.borderColor = ''; e.currentTarget.style.boxShadow = ''; }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
+
 
         {profileSaveMsg && (
           <div className={`p-3 rounded border text-sm ${profileSaveMsg.includes('successfully') ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'}`}>

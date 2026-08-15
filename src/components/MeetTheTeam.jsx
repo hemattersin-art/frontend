@@ -21,7 +21,7 @@ const teamMembers = [
     name: "Dr. Thaniya K Leela", 
     title: "Advisory Board Member", 
     image: "/api/images/static-files/Thaniya.webp",
-    description: "With a Ph.D. in Psychology and an M.Phil. from UiB, Norway, backed by 7+ years of experience. The work supports adolescents, women, parents, and couples as they navigate the moments in life that feel confusing, overwhelming, or heavy. Using a trauma-informed approach, the focus is on creating a space that feels safe enough for people to open up, heal, build resilience, and grow at their own pace."
+    description: "With a Ph.D. in Psychology and an M.Phil. from UiB, Norway, backed by 7+ years of experience. The work supports adolescents, women, families, and couples as they navigate the moments in life that feel confusing, overwhelming, or heavy. Using a trauma-informed approach, the focus is on creating a space that feels safe enough for people to open up, heal, build resilience, and grow at their own pace."
   },
   { 
     name: "Aswathy Sambath", 
@@ -262,7 +262,7 @@ export default function MeetTheTeam() {
               <div className="h-80 w-full overflow-hidden rounded-[10px] team-image-container" suppressHydrationWarning>
                 <Image
                     src={normalizeImageUrl(member.image)}
-                    alt={`${member.name} - ${member.title} at Little Care`}
+                    alt={`${member.name} - ${member.title} at HeMatters`}
                   width={320}
                   height={320}
                   className="w-full h-full object-contain"
@@ -304,7 +304,7 @@ export default function MeetTheTeam() {
                                 <div className="h-80 w-full overflow-hidden rounded-[10px] team-image-container" suppressHydrationWarning>
                                     <Image
                                         src={normalizeImageUrl(member.image)}
-                                        alt={`${member.name} - ${member.title} at Little Care`}
+                                        alt={`${member.name} - ${member.title} at HeMatters`}
                                         width={320}
                                         height={320}
                                         className="w-full h-full object-contain rounded-[10px]"

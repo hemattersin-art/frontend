@@ -147,7 +147,7 @@ export const NotificationProvider = ({ children }) => {
 
   return (
     <NotificationContext.Provider value={value}>
-      {children}
+      { children }
       <NotificationPopup
         isOpen={notification.isOpen}
         onClose={closeNotification}

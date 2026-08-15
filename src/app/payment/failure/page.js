@@ -30,8 +30,8 @@ export default function PaymentFailure() {
 
         setPaymentDetails(details);
 
-        if (window.parent && window.parent !== window) {
-          window.parent.postMessage(
+        if (window.family && window.family !== window) {
+          window.family.postMessage(
             {
               type: 'RAZORPAY_PAYMENT_RESULT',
               status: 'failure',
@@ -82,7 +82,7 @@ export default function PaymentFailure() {
 
   const handleContactSupport = () => {
     // You can implement contact support functionality
-    showInfo('Please contact support at support@littlecare.com', 'Contact Support');
+    showInfo('Please contact support at support@hematters.com', 'Contact Support');
   };
 
   if (loading) {

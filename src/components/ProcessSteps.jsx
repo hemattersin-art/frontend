@@ -56,7 +56,7 @@ export default function ProcessSteps({ therapyType = "individual" }) {
       step1: {
         title: "1. Identify family dynamics",
         description: "Share your family's unique challenges and what you hope to improve together.",
-        tags: ["Parent-Child Issues", "Sibling Rivalry", "Blended Families", "Communication"]
+        tags: ["interactive Issues", "Sibling Rivalry", "Blended Families", "Communication"]
       },
       step2: {
         title: "2. Choose your family therapist",
@@ -71,25 +71,25 @@ export default function ProcessSteps({ therapyType = "individual" }) {
         description: "Join your online family session and start building healthier relationships."
       }
     },
-    child: {
-      title: "How child therapy works at LittleMinds",
-      subtitle: "From beginning to end, we'll create a safe, supportive environment for your child's growth.",
+    client: {
+      title: "How client therapy works at LittleMinds",
+      subtitle: "From beginning to end, we'll create a safe, supportive environment for your client's growth.",
       step1: {
-        title: "1. Understand your child's needs",
-        description: "Share your concerns about your child's behavior, emotions, or development.",
+        title: "1. Understand your client's needs",
+        description: "Share your concerns about your client's behavior, emotions, or development.",
         tags: ["Anxiety", "Behavioral Issues", "Social Skills", "Academic Challenges"]
       },
       step2: {
         title: "2. Find the right specialist",
-        description: "Connect with licensed child therapists who specialize in working with children."
+        description: "Connect with licensed client therapists who specialize in working with clients."
       },
       step3: {
-        title: "3. Plan your child's sessions",
-        description: "Schedule appointments that fit your family's routine and your child's energy levels."
+        title: "3. Plan your client's sessions",
+        description: "Schedule appointments that fit your family's routine and your client's energy levels."
       },
       step4: {
         title: "4. Support their journey",
-        description: "Join your child in their online therapy session and support their emotional growth."
+        description: "Join your client in their online therapy session and support their emotional growth."
       }
     },
     teen: {

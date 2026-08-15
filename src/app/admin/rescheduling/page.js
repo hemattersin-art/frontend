@@ -348,7 +348,7 @@ export default function AdminReschedulingPage() {
                   const isProcessed = request.is_read;
                   const requestType = getRescheduleRequestType(session);
                   
-                  const clientName = client?.child_name || `${client?.first_name || ''} ${client?.last_name || ''}`.trim() || 'N/A';
+                  const clientName = `${client?.first_name || ''} ${client?.last_name || ''}`.trim() || 'N/A';
                   const psychologistName = psychologist ? `${psychologist.first_name || ''} ${psychologist.last_name || ''}`.trim() : 'N/A';
                   
                   return (
@@ -465,7 +465,7 @@ export default function AdminReschedulingPage() {
         // Get client email from user relationship if available
         const clientEmail = client?.user?.email || client?.email || 'N/A';
         const clientPhone = client?.phone_number || 'N/A';
-        const clientName = client?.child_name || `${client?.first_name || ''} ${client?.last_name || ''}`.trim() || 'N/A';
+        const clientName = `${client?.first_name || ''} ${client?.last_name || ''}`.trim() || 'N/A';
         const psychologistName = psychologist ? `${psychologist.first_name || ''} ${psychologist.last_name || ''}`.trim() : 'N/A';
         const psychologistEmail = psychologist?.email || 'N/A';
         const psychologistPhone = psychologist?.phone || 'N/A';
@@ -502,8 +502,8 @@ export default function AdminReschedulingPage() {
                       <div><span className="text-gray-600">Client ID:</span> <span className="font-medium text-gray-900 font-mono text-xs">{client?.id || 'N/A'}</span></div>
                       <div><span className="text-gray-600">Client:</span> <span className="font-medium text-gray-900">{clientName}</span></div>
                       {client?.schedule_name && <div><span className="text-gray-600">Schedule:</span> <span className="font-medium text-gray-900">{client.schedule_name}</span></div>}
-                      {client?.child_name && <div><span className="text-gray-600">Child:</span> <span className="font-medium text-gray-900">{client.child_name}</span></div>}
-                      {client?.child_age && <div><span className="text-gray-600">Age:</span> <span className="font-medium text-gray-900">{client.child_age} yrs</span></div>}
+                      
+                      
                       <div><span className="text-gray-600">Phone:</span> <span className="font-medium text-gray-900">{clientPhone}</span></div>
                       <div className="sm:col-span-2"><span className="text-gray-600">Email:</span> <span className="font-medium text-gray-900 break-all">{clientEmail}</span></div>
                     </div>

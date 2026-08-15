@@ -205,7 +205,7 @@ export default function BetterParentingPageBuilder({ pageId, initialData = null,
     onSubmit(dataToSave);
   };
 
-  const renderEditableElement = (elementType, children) => (
+  const renderEditableElement = (elementType, clients) => (
     <div className={`relative group ${isPreviewMode ? 'hover:ring-2 hover:ring-blue-500 hover:ring-opacity-50' : ''}`} onClick={() => isPreviewMode && handleElementClick(elementType)}>
       {children}
       {isPreviewMode && (
@@ -518,7 +518,7 @@ export default function BetterParentingPageBuilder({ pageId, initialData = null,
             </div>
             <div>
               <label className="block text-xs md:text-sm font-medium text-gray-700 mb-1">Section Heading</label>
-              <input type="text" value={formData.reviews_heading || ''} onChange={(e)=>handleInputChange('reviews_heading', e.target.value)} className="w-full px-3 py-2 text-sm md:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="What parents say" />
+              <input type="text" value={formData.reviews_heading || ''} onChange={(e)=>handleInputChange('reviews_heading', e.target.value)} className="w-full px-3 py-2 text-sm md:text-base border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="What families say" />
             </div>
             {(formData.reviews || []).map((rev, i) => (
               <div key={i} className="border border-gray-200 rounded-lg p-3 md:p-4">
@@ -573,7 +573,7 @@ export default function BetterParentingPageBuilder({ pageId, initialData = null,
                     type="text"
                     value={formData.seo_title}
                     onChange={(e) => handleInputChange('seo_title', e.target.value)}
-                    placeholder="e.g., Better Parenting Support - Little Care"
+                    placeholder="e.g., Better Parenting Support - HeMatters"
                     maxLength={60}
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
@@ -601,7 +601,7 @@ export default function BetterParentingPageBuilder({ pageId, initialData = null,
                     type="text"
                     value={formData.seo_keywords || ''}
                     onChange={(e) => handleInputChange('seo_keywords', e.target.value)}
-                    placeholder="e.g., parenting support, child behavior, family counseling"
+                    placeholder="e.g., parenting support, client behavior, family counseling"
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                   <p className="text-xs text-gray-500 mt-1">Main keywords for this page (3-5 recommended)</p>

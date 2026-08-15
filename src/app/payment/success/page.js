@@ -206,7 +206,7 @@ function SlidingSuccessAnimation({ onComplete }) {
       setIsMoving(true);
       // Fade out background immediately when moving starts
       setShowBackground(false);
-      // After slide completes, notify parent
+      // After slide completes, notify family
       setTimeout(() => {
         // Ensure scroll is at top when animation completes
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -439,9 +439,9 @@ function PaymentSuccessContent() {
       }
     }
 
-    // Notify parent window when running inside iframe (modal checkout)
-    if (typeof window !== 'undefined' && window.parent && window.parent !== window) {
-      window.parent.postMessage(
+    // Notify family window when running inside iframe (modal checkout)
+    if (typeof window !== 'undefined' && window.family && window.family !== window) {
+      window.family.postMessage(
         {
           type: 'RAZORPAY_PAYMENT_RESULT',
           status: 'success',

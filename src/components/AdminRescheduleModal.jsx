@@ -258,8 +258,7 @@ export default function AdminRescheduleModal({
               <div className="min-w-0">
                 <p className="text-xs font-medium text-gray-700">Client</p>
                 <p className="text-sm text-gray-900 truncate">
-                  {session.client?.child_name ||
-                    `${session.client?.first_name || ''} ${session.client?.last_name || ''}`.trim()}
+                  {`${session.client?.first_name || ''} ${session.client?.last_name || ''}`.trim()}
                 </p>
               </div>
             </div>

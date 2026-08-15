@@ -137,7 +137,7 @@ export default function Blog() {
       className={`text-gray-900 mb-4 ${HERO_DISPLAY_HEADING_CLASS}`}
       style={HERO_DISPLAY_HEADING_STYLE}
     >
-      The Little Care Blog
+      The HeMatters Blog
     </div>
   );
 
@@ -149,7 +149,7 @@ export default function Blog() {
           <div className="text-left mb-16 sm:mb-20">
             {pageTitle}
             <p className={`text-gray-600 max-w-xl ${HERO_BODY_TEXT_CLASS}`} style={HERO_BODY_TEXT_STYLE}>
-              A trusted resource for parents and families, offering expert insights and guidance on child mental health.
+              A trusted resource for families and families, offering expert insights and guidance on client mental health.
             </p>
           </div>
           <div className="flex items-center justify-center py-16">
@@ -168,7 +168,7 @@ export default function Blog() {
           <div className="text-left mb-16 sm:mb-20">
             {pageTitle}
             <p className={`text-gray-600 max-w-xl ${HERO_BODY_TEXT_CLASS}`} style={HERO_BODY_TEXT_STYLE}>
-              A trusted resource for parents and families, offering expert insights and guidance on child mental health.
+              A trusted resource for families and families, offering expert insights and guidance on client mental health.
             </p>
           </div>
           <div className="text-center py-16">
@@ -211,7 +211,7 @@ export default function Blog() {
         <div className="text-left mb-16 sm:mb-20">
           {pageTitle}
           <p className={`text-gray-600 max-w-xl text-left ${HERO_BODY_TEXT_CLASS}`} style={{ ...HERO_BODY_TEXT_STYLE, textAlign: 'left' }}>
-            A trusted resource for parents and families, offering expert insights and guidance on child mental health.
+            A trusted resource for families and families, offering expert insights and guidance on client mental health.
           </p>
         </div>
 
@@ -403,7 +403,7 @@ export default function Blog() {
                   {/* Meta Info */}
                   <div className="mt-4">
                     <div className={`text-gray-600 text-xs md:text-sm text-left ${BLOG_UI_LINE_HEIGHT_CLASS}`}>
-                      <span>{post.author_name || "Little Care Team"}</span>
+                      <span>{post.author_name || "HeMatters Team"}</span>
                       <span className="px-1 md:px-2">•</span>
                       <span>{formatDate(post.published_at || post.created_at)}</span>
                     </div>

@@ -508,8 +508,7 @@ export default function AdminDashboard() {
         </div>
         <div className="space-y-2 sm:space-y-3">
             {recentBookings.slice(0, 5).map((booking) => {
-              const clientName = booking.client?.child_name || 
-                `${booking.client?.first_name || ''} ${booking.client?.last_name || ''}`.trim() || 
+              const clientName = `${booking.client?.first_name || ''} ${booking.client?.last_name || ''}`.trim() || 
                 'Unknown Client';
               const psychologistName = booking.psychologist ? 
                 `Dr. ${booking.psychologist.first_name} ${booking.psychologist.last_name}` : 

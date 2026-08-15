@@ -34,8 +34,7 @@ export default function AuthModal({
 
   // Signup form state
   const [signup, setSignup] = useState({ 
-    fullName: "", 
-    childName: "", 
+    fullName: "",
     countryCode: "+91", 
     phoneNumber: "", 
     email: "", 
@@ -70,8 +69,7 @@ export default function AuthModal({
     setRememberMe(false);
     // Reset signup form
     setSignup({ 
-      fullName: "", 
-      childName: "", 
+      fullName: "",
       countryCode: "+91", 
       phoneNumber: "", 
       email: "", 
@@ -144,8 +142,8 @@ export default function AuthModal({
       const hasPendingBooking = (pendingBooking || pendingFreeAssessment) && preventReload;
       
       if (hasPendingBooking) {
-        console.log('✅ Login successful with pending booking - parent will handle booking flow');
-        // Reset form state but don't close modal yet (parent will close it)
+        console.log('✅ Login successful with pending booking - family will handle booking flow');
+        // Reset form state but don't close modal yet (family will close it)
         setError("");
         setSuccessMessage("");
         setIsLoading(false);
@@ -160,8 +158,7 @@ export default function AuthModal({
         setRememberMe(false);
         // Reset signup form
         setSignup({ 
-          fullName: "", 
-          childName: "", 
+          fullName: "",
           countryCode: "+91", 
           phoneNumber: "", 
           email: "", 
@@ -172,7 +169,7 @@ export default function AuthModal({
         });
         setSignupPasswordValidation({ valid: false, unmetRequirements: [] });
         setShowEmailExistsMessage(false);
-        // Don't call onClose here - parent (therapist-profile page) will handle closing and booking
+        // Don't call onClose here - family (therapist-profile page) will handle closing and booking
       } else {
         // Normal login flow (from header or other pages) - no pending booking
         console.log('✅ Login successful - normal flow, closing modal');
@@ -259,7 +256,7 @@ export default function AuthModal({
         first_name: firstName,
         last_name: lastName,
         phone_number: fullPhoneNumber,
-        child_name: signup.childName?.trim() || null,
+
         client_message: signup.clientMessage?.trim() || null,
         terms_accepted: signup.termsAccepted,
         therapy_agreement_accepted: signup.therapyAgreementAccepted
@@ -297,8 +294,8 @@ export default function AuthModal({
       const hasPendingBooking = (pendingBooking || pendingFreeAssessment) && preventReload;
       
       if (hasPendingBooking) {
-        console.log('✅ Signup successful with pending booking - parent will handle booking flow');
-        // Reset form state but don't close modal yet (parent will close it)
+        console.log('✅ Signup successful with pending booking - family will handle booking flow');
+        // Reset form state but don't close modal yet (family will close it)
         setError("");
         setSuccessMessage("");
         setIsLoading(false);
@@ -313,8 +310,7 @@ export default function AuthModal({
         setRememberMe(false);
         // Reset signup form
         setSignup({ 
-          fullName: "", 
-          childName: "", 
+          fullName: "",
           countryCode: "+91", 
           phoneNumber: "", 
           email: "", 
@@ -325,7 +321,7 @@ export default function AuthModal({
         });
         setSignupPasswordValidation({ valid: false, unmetRequirements: [] });
         setShowEmailExistsMessage(false);
-        // Don't call onClose here - parent (therapist-profile page) will handle closing and booking
+        // Don't call onClose here - family (therapist-profile page) will handle closing and booking
       } else {
         // Normal signup flow (from header or other pages) - no pending booking
         console.log('✅ Signup successful - normal flow, closing modal');
@@ -630,16 +626,7 @@ export default function AuthModal({
                     />
                   </div>
                   
-                  <div>
-                    <input 
-                      type="text" 
-                      value={signup.childName} 
-                      onChange={(e)=>setSignup(s=>({...s, childName: e.target.value}))} 
-                      className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-[#3f2e73]" 
-                      placeholder="Child Name (Optional)" 
-                    />
-                  </div>
-                  
+
                   <div className="relative flex gap-2">
                     <select
                       value={signup.countryCode}

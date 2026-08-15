@@ -108,7 +108,7 @@ export default function MissionHero() {
           </h1>
           
           <p className="text-[1rem] md:text-lg lg:text-xl text-gray-700 mb-8 md:mb-8 max-w-4xl leading-[1.3rem] md:leading-relaxed">
-          Because every child deserves care that truly connects.
+          Because every client deserves care that truly connects.
           </p>
         </div>
 
@@ -130,7 +130,7 @@ export default function MissionHero() {
           <div className="mission-hero-image-container relative w-full aspect-video">
             <Image
               src="/aboutushero.webp"
-              alt="Little Care mission illustration - making mental health care closer, calmer, and real for children"
+              alt="HeMatters mission illustration - making mental health care closer, calmer, and real for clients"
               fill
               className="object-contain"
               priority

@@ -262,19 +262,19 @@ const TherapistProfileContent = () => {
   const [loadingPackages, setLoadingPackages] = useState(false);
   const [detailsFetched, setDetailsFetched] = useState({});
   const [childSpecFuTiers, setChildSpecFuTiers] = useState({
-    parent: DEFAULT_CHILD_SPEC_FU_TIER,
-    child: DEFAULT_CHILD_SPEC_FU_TIER,
+    family: DEFAULT_CHILD_SPEC_FU_TIER,
+    client: DEFAULT_CHILD_SPEC_FU_TIER,
     family: DEFAULT_CHILD_SPEC_FU_TIER,
   });
 
   const isChildSpecialistDoctor =
-    selectedDoctor?.specialist_category === 'child_specialist' ||
-    (!!selectedDoctor?.child_specialist_pricing?.initial &&
+    selectedDoctor?.specialist_category === 'specialist' ||
+    (!!selectedDoctor?.specialist_pricing?.initial &&
       selectedDoctor?.specialist_category !== 'better_parent');
   const childSpecInitPackages = useMemo(() => {
     const init = packages.filter((p) => p.package_type?.startsWith('cs_init_'));
     const rank = (pkg) => {
-      const m = /^cs_init_(parent|child|family)$/.exec(pkg.package_type || '');
+      const m = /^cs_init_(family|client|family)$/.exec(pkg.package_type || '');
       const suffix = m?.[1];
       const idx = suffix ? CHILD_SPEC_VARIANT_DISPLAY_ORDER.indexOf(suffix) : -1;
       return idx >= 0 ? idx : CHILD_SPEC_VARIANT_DISPLAY_ORDER.length;
@@ -284,8 +284,8 @@ const TherapistProfileContent = () => {
 
   const CHILD_SPEC_FU_SUFFIXES = CHILD_SPEC_VARIANT_DISPLAY_ORDER;
   const CHILD_SPEC_VARIANT_LABELS = {
-    parent: 'Parent only',
-    child: 'Child only',
+    family: 'Family only',
+    client: 'Client only',
     family: 'Family',
   };
   const CHILD_SPEC_FU_TIER_OPTIONS = [
@@ -1320,7 +1320,7 @@ const TherapistProfileContent = () => {
             key: paymentData.keyId,
             amount: paymentData.amountInPaise,
             currency: paymentData.currency || 'INR',
-            name: paymentData.name || 'Little Care',
+            name: paymentData.name || 'HeMatters',
             description: paymentData.description,
             order_id: paymentData.orderId,
             prefill: paymentData.prefill || {},
@@ -1777,8 +1777,8 @@ const TherapistProfileContent = () => {
 
   useEffect(() => {
     setChildSpecFuTiers({
-      parent: DEFAULT_CHILD_SPEC_FU_TIER,
-      child: DEFAULT_CHILD_SPEC_FU_TIER,
+      family: DEFAULT_CHILD_SPEC_FU_TIER,
+      client: DEFAULT_CHILD_SPEC_FU_TIER,
       family: DEFAULT_CHILD_SPEC_FU_TIER,
     });
   }, [selectedDoctor?.id]);
@@ -1788,7 +1788,7 @@ const TherapistProfileContent = () => {
     if (!selectedDoctor) return;
 
     const name = selectedDoctor.name || `${selectedDoctor.first_name || ''} ${selectedDoctor.last_name || ''}`.trim();
-    const title = `${name} | Child Psychologist | Little Care`;
+    const title = `${name} | Psychologist | HeMatters`;
     
     // Build description from psychologist details
     const parts = [];
@@ -1831,7 +1831,7 @@ const TherapistProfileContent = () => {
       parts.push(shortDesc);
     }
     
-    const description = parts.join(' • ') || `Book an online session with ${name}, an experienced child psychologist at Little Care.`;
+    const description = parts.join(' • ') || `Book an online session with ${name}, an experienced psychologist at HeMatters.`;
     
     // Normalize image URL for Open Graph
     const normalizeImageUrl = (url) => {
@@ -2070,10 +2070,10 @@ const TherapistProfileContent = () => {
                              if (name.includes('irene') || name.includes('marium')) return '/irene.jpeg';
                              if (name.includes('doug') || name.includes('douglas')) return '/doug.png';
                              if (name.includes('ashley') || name.includes('ash')) return '/mainlogo.webp';
-                             if (name.includes('child') || name.includes('teen')) return '/kids.png';
+                             if (name.includes('client') || name.includes('teen')) return '/kids.png';
                              return null;
                            })()}
-                      alt={`${selectedDoctor.name || selectedDoctor.first_name} - Child psychologist profile photo`}
+                      alt={`${selectedDoctor.name || selectedDoctor.first_name} - psychologist profile photo`}
                     className="w-full h-full object-cover"
                       onError={(e) => {
                         // Fallback to initials if image fails to load
@@ -2091,7 +2091,7 @@ const TherapistProfileContent = () => {
                                                        selectedDoctor.name.toLowerCase().includes('marium') ||
                                                        selectedDoctor.name.toLowerCase().includes('doug') ||
                                                        selectedDoctor.name.toLowerCase().includes('ashley') ||
-                                                       selectedDoctor.name.toLowerCase().includes('child')))) ? 'none' : 'flex',
+                                                       selectedDoctor.name.toLowerCase().includes('client')))) ? 'none' : 'flex',
                       width: "100%",
                       height: "100%",
                       background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
@@ -2157,10 +2157,10 @@ const TherapistProfileContent = () => {
                            if (name.includes('irene') || name.includes('marium')) return '/irene.jpeg';
                            if (name.includes('doug') || name.includes('douglas')) return '/doug.png';
                            if (name.includes('ashley') || name.includes('ash')) return '/mainlogo.webp';
-                           if (name.includes('child') || name.includes('teen')) return '/kids.png';
+                           if (name.includes('client') || name.includes('teen')) return '/kids.png';
                            return null;
                          })()}
-                    alt={`${selectedDoctor.name || selectedDoctor.first_name} - Child psychologist profile photo`}
+                    alt={`${selectedDoctor.name || selectedDoctor.first_name} - psychologist profile photo`}
                   className="w-full h-full object-cover"
                     onError={(e) => {
                       // Fallback to initials if image fails to load
@@ -2178,7 +2178,7 @@ const TherapistProfileContent = () => {
                                                      selectedDoctor.name.toLowerCase().includes('marium') ||
                                                      selectedDoctor.name.toLowerCase().includes('doug') ||
                                                      selectedDoctor.name.toLowerCase().includes('ashley') ||
-                                                     selectedDoctor.name.toLowerCase().includes('child')))) ? 'none' : 'flex',
+                                                     selectedDoctor.name.toLowerCase().includes('client')))) ? 'none' : 'flex',
                     width: "100%",
                     height: "100%",
                     background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
@@ -2592,7 +2592,7 @@ const TherapistProfileContent = () => {
                           <p className="text-sm font-semibold text-[#3f2e73] mb-2">Initial session</p>
                           <div className="space-y-1">
                             {childSpecInitPackages.map((pkg) => {
-                              const suffix = /^cs_init_(parent|child|family)$/.exec(
+                              const suffix = /^cs_init_(family|client|family)$/.exec(
                                 pkg.package_type || ''
                               )?.[1];
                               const label =
@@ -2718,7 +2718,7 @@ const TherapistProfileContent = () => {
                       </div>
                       ) : (
                         <p className="text-xs text-amber-800 text-center py-2">
-                          Child specialist packages are not available yet. Please refresh the page or contact support.
+                          Client specialist packages are not available yet. Please refresh the page or contact support.
                         </p>
                       )
                     ) : (

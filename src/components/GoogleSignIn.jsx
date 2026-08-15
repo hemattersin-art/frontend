@@ -120,7 +120,7 @@ export default function GoogleSignIn({ onSuccess, onError, returnUrl }) {
 
         popupWindow = window.open(
           '',
-          'littlecare-google-auth',
+          'hematters-google-auth',
           `${popupFeatures},left=${left},top=${top}`
         );
       }

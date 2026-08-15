@@ -4,40 +4,40 @@ import { useState } from "react";
 
 const FAQ_DATA = [
   {
-    q: "What is Little Care?",
-    a: "Little Care is an online child counseling platform that supports children and parents through therapy, assessments, and emotional wellness sessions — all from the comfort of your home.",
+    q: "What is HeMatters?",
+    a: "HeMatters is an online client counseling platform that supports clients and families through therapy, assessments, and emotional wellness sessions — all from the comfort of your home.",
   },
   {
-    q: "Who are the therapists at Little Care?",
-    a: "Our team includes consultant psychologists, clinical psychologists, and child therapists with experience in child behaviour, emotional regulation, and developmental support.",
+    q: "Who are the therapists at HeMatters?",
+    a: "Our team includes consultant psychologists, clinical psychologists, and client therapists with experience in client behaviour, emotional regulation, and developmental support.",
   },
   {
     q: "What age group do you work with?",
-    a: "We primarily work with children aged 4 to 16 years, depending on their emotional and developmental needs.",
+    a: "We primarily work with clients aged 4 to 16 years, depending on their emotional and developmental needs.",
   },
   {
-    q: "How does online child counseling work?",
+    q: "How does online client counseling work?",
     a: "Sessions take place over Google Meet, designed to be interactive and child-friendly using games, stories, and visual tools to make therapy engaging and comfortable.",
   },
   {
-    q: "How do I know which service is right for my child?",
-    a: "If you're unsure where to begin, you can book a free 20-minute consultation with our consultant psychologist. They'll help you understand your child's needs and recommend the best next step.",
+    q: "How do I know which service is right for my client?",
+    a: "If you're unsure where to begin, you can book a free 20-minute consultation with our consultant psychologist. They'll help you understand your client's needs and recommend the best next step.",
   },
   {
-    q: "Are parent sessions included?",
-    a: "Yes. Parent sessions are an important part of our process. They help us understand the child better and guide parents on how to support progress at home.",
+    q: "Are family sessions included?",
+    a: "Yes. Family sessions are an important part of our process. They help us understand the client better and guide families on how to support progress at home.",
   },
   {
-    q: "How many sessions does my child need?",
-    a: "Every child is unique. The number of sessions depends on the concern and progress",
+    q: "How many sessions does my client need?",
+    a: "Every client is unique. The number of sessions depends on the concern and progress",
   },
   {
     q: "Is everything discussed confidential?",
     a: "Absolutely. We maintain strict confidentiality and privacy for all our clients, in line with ethical standards of psychological practice.",
   },
   {
-    q: "What if my child doesn't open up online?",
-    a: "Our therapists are trained to build comfort and trust through playful, engaging methods. Most children adapt quickly once they feel understood.",
+    q: "What if my client doesn't open up online?",
+    a: "Our therapists are trained to build comfort and trust through playful, engaging methods. Most clients adapt quickly once they feel understood.",
   },
   {
     q: "How do I book a session?",
@@ -64,7 +64,7 @@ export default function FAQ() {
             Frequently Asked Questions
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto">
-            Find answers to common questions about Little Care and our services.
+            Find answers to common questions about HeMatters and our services.
           </p>
         </div>
       </section>

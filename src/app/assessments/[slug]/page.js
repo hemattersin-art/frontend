@@ -30,11 +30,11 @@ export async function generateMetadata({ params, searchParams }) {
       const title =
         data.seo_title ||
         data.hero_title ||
-        (slug ? `${slug.replace(/[-_]/g, ' ')} - Little Care` : 'Assessment');
+        (slug ? `${slug.replace(/[-_]/g, ' ')} - HeMatters` : 'Assessment');
       const description =
         data.seo_description ||
         data.hero_subtext ||
-        'Professional assessments to better understand children’s needs and strengths.';
+        'Professional assessments to better understand clients’s needs and strengths.';
       // Always use favicon.png for social sharing (as per requirements)
       const ogImage = 'https://www.little.care/favicon.png';
 
@@ -45,14 +45,14 @@ export async function generateMetadata({ params, searchParams }) {
           title,
           description,
           type: 'website',
-          siteName: 'Little Care',
+          siteName: 'HeMatters',
           url: `https://www.little.care/assessments/${slug}`,
           images: [
             {
               url: ogImage,
               width: 1200,
               height: 630,
-              alt: 'Little Care logo',
+              alt: 'HeMatters logo',
             },
           ],
         },
@@ -72,13 +72,13 @@ export async function generateMetadata({ params, searchParams }) {
   }
 
   const fallbackTitle =
-    (slug && `${slug.replace(/[-_]/g, ' ')} - Little Care`) ||
-    'Assessment - Little Care';
+    (slug && `${slug.replace(/[-_]/g, ' ')} - HeMatters`) ||
+    'Assessment - HeMatters';
 
   return {
     title: fallbackTitle,
     description:
-      'Professional assessments to better understand children’s needs and strengths.',
+      'Professional assessments to better understand clients’s needs and strengths.',
     alternates: {
       canonical: `https://www.little.care/assessments/${slug}`,
     },

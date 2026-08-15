@@ -52,8 +52,8 @@ async function getPublishedEventCards() {
         id: row?.id || slug,
         category: listCard?.category || cms?.whatIsThis?.eyebrow || "Family Workshop",
         title: listCard?.title || cms?.sessionBanner?.title || cms?.hero?.title || row?.seo_title || "Event",
-        description: listCard?.description || cms?.hero?.body || row?.seo_description || "Join this event with Little Care.",
-        organizer: listCard?.organizer || "Little Care",
+        description: listCard?.description || cms?.hero?.body || row?.seo_description || "Join this event with HeMatters.",
+        organizer: listCard?.organizer || "HeMatters",
         schedule: schedule || "Schedule to be announced",
         image: listCard?.imageUrl || cms?.heroImageUrl || SUMMER_WORKSHOP_2026_HERO_IMAGE,
         detailsHref: `/events/${slug}`,
@@ -68,14 +68,14 @@ async function getPublishedEventCards() {
 export const metadata = {
   title: "Events",
   description:
-    "Little Care workshops and family events — parent–child sessions on emotions, communication, and growing together.",
+    "HeMatters workshops and family events — family–client sessions on emotions, communication, and growing together.",
   openGraph: {
-    title: "Events | Little Care",
+    title: "Events | HeMatters",
     description:
-      "Join Little Care workshops for parents and children — safe spaces to learn, feel, and grow together.",
+      "Join HeMatters workshops for families and clients — safe spaces to learn, feel, and grow together.",
     type: "website",
     url: "https://www.little.care/events",
-    siteName: "Little Care",
+    siteName: "HeMatters",
   },
   alternates: {
     canonical: "https://www.little.care/events",
@@ -159,7 +159,7 @@ export default async function EventsPage() {
             Grow Your Network &amp; Skills with Our Events
           </div>
           <p className={`mx-auto mt-6 max-w-2xl text-gray-600 ${HERO_BODY_TEXT_CLASS}`} style={HERO_BODY_TEXT_STYLE}>
-            Join our workshops and family events designed to help parents and children learn, connect, and grow together.
+            Join our workshops and family events designed to help families and clients learn, connect, and grow together.
           </p>
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
@@ -264,7 +264,7 @@ export default async function EventsPage() {
               Building emotionally safer homes for every family
           </h3>
             <p className={`mx-auto mt-2 max-w-2xl text-gray-600 ${HERO_BODY_TEXT_CLASS}`} style={HERO_BODY_TEXT_STYLE}>
-              At Little Care, we design practical workshops where parents and children learn together, understand
+              At HeMatters, we design practical workshops where families and clients learn together, understand
               emotions better, and build stronger day-to-day communication with confidence.
             </p>
           </section>
@@ -315,7 +315,7 @@ export default async function EventsPage() {
                 Attend live session
               </div>
               <p className={`mt-2 text-gray-600 ${HERO_BODY_TEXT_CLASS}`} style={HERO_BODY_TEXT_STYLE}>
-                Join on time with your child and learn practical tools you can use right away at home.
+                Join on time with your client and learn practical tools you can use right away at home.
               </p>
             </article>
           </div>
@@ -387,11 +387,11 @@ export default async function EventsPage() {
 
               <details className="group">
                 <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 border-b border-[#3f2e73]/15 px-1 py-5 text-left text-base font-medium text-gray-900 ${BLOG_LETTER_SPACING_CLASS}`}>
-                  <span>Can parents and children join together?</span>
+                  <span>Can families and clients join together?</span>
                   <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" />
                 </summary>
                 <p className={`px-1 pb-5 text-gray-600 ${HERO_BODY_TEXT_CLASS}`} style={HERO_BODY_TEXT_STYLE}>
-                  Yes. Our events are designed for parent-child participation unless mentioned otherwise on the event card.
+                  Yes. Our events are designed for interactive participation unless mentioned otherwise on the event card.
                 </p>
               </details>
 
@@ -407,13 +407,13 @@ export default async function EventsPage() {
 
               <details className="group">
                 <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 border-b border-[#3f2e73]/15 px-1 py-5 text-left text-base font-medium text-gray-900 ${BLOG_LETTER_SPACING_CLASS}`}>
-                  <span>Where can I read more parenting and child mental health articles?</span>
+                  <span>Where can I read more parenting and client mental health articles?</span>
                   <ChevronDown className="h-4 w-4 shrink-0 transition-transform duration-200 group-open:rotate-180" />
                 </summary>
                 <p className={`px-1 pb-5 text-gray-600 ${HERO_BODY_TEXT_CLASS}`} style={HERO_BODY_TEXT_STYLE}>
                   Visit{" "}
                   <Link href="/blog" className="font-medium text-[#3f2e73] underline underline-offset-2 hover:text-[#2d2156]">
-                    The Little Care Blog
+                    The HeMatters Blog
                   </Link>{" "}
                   for expert-written guides, family stories, and practical tips that complement what we cover in live events.
                 </p>

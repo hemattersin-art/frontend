@@ -9,7 +9,7 @@ export default function QuickContactModal({ open, onClose, onSaved }) {
   const [lastName, setLastName] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [phone, setPhone] = useState("");
-  const [childName, setChildName] = useState("");
+  
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -19,7 +19,7 @@ export default function QuickContactModal({ open, onClose, onSaved }) {
       setFirstName("");
       setLastName("");
       setPhone("");
-      setChildName("");
+      
       setCountryCode("+91");
       return;
     }
@@ -37,11 +37,7 @@ export default function QuickContactModal({ open, onClose, onSaved }) {
     } else {
       setLastName("");
     }
-    if (profile.child_name && !invalidValues.includes(profile.child_name) && profile.child_name.trim() !== "") {
-      setChildName(profile.child_name);
-    } else {
-      setChildName("");
-    }
+
 
     const invalidPhoneValues = ["Pending", "Update", "pending", "update", "+91"];
     if (profile.phone_number && !invalidPhoneValues.includes(profile.phone_number) && profile.phone_number.trim() !== "") {
@@ -91,8 +87,7 @@ export default function QuickContactModal({ open, onClose, onSaved }) {
         first_name: firstName,
         last_name: lastName,
         phone_number: fullPhone,
-        child_name: childName || null,
-      });
+        });
       
       // If onSaved callback is provided (booking flow), refresh auth context without reloading
       // This preserves booking state (selectedDate, selectedTime, selectedPackage)
@@ -144,12 +139,7 @@ export default function QuickContactModal({ open, onClose, onSaved }) {
             className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-[#3f2e73]"
             required
           />
-          <input
-            value={childName}
-            onChange={(e)=>setChildName(e.target.value)}
-            placeholder="Child Name"
-            className="w-full rounded-md border border-gray-300 px-3 py-2 outline-none focus:ring-2 focus:ring-[#3f2e73]"
-          />
+
           <div className="flex gap-2">
             <select
               value={countryCode}

@@ -107,7 +107,7 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
     return doc.body?.innerHTML ?? html;
   }, []);
 
-  // Initialize editor content (don't overwrite right after we inserted image - parent state may not have updated yet)
+  // Initialize editor content (don't overwrite right after we inserted image - family state may not have updated yet)
   useEffect(() => {
     if (skipContentSyncRef.current) return;
     if (editorRef.current) {
@@ -317,10 +317,10 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
       if (node.nodeType !== Node.ELEMENT_NODE) return null;
       const tag = node.tagName?.toLowerCase();
       if (!tag || !allowedTags.includes(tag)) {
-        // Unwrap: keep children but discard the tag (strips bold, italic, span, etc.)
+        // Unwrap: keep clients but discard the tag (strips bold, italic, span, etc.)
         const frag = document.createDocumentFragment();
-        [...node.childNodes].forEach((child) => {
-          const c = walk(child);
+        [...node.childNodes].forEach((client) => {
+          const c = walk(client);
           if (c) frag.appendChild(c);
         });
         return frag.childNodes.length ? frag : null;
@@ -334,15 +334,15 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
         el.innerHTML = '<br>';
         return el;
       }
-      [...node.childNodes].forEach((child) => {
-        const c = walk(child);
+      [...node.childNodes].forEach((client) => {
+        const c = walk(client);
         if (c) el.appendChild(c);
       });
       return el;
     };
     const frag = document.createDocumentFragment();
-    [...doc.body.childNodes].forEach((child) => {
-      const c = walk(child);
+    [...doc.body.childNodes].forEach((client) => {
+      const c = walk(client);
       if (c) frag.appendChild(c);
     });
     const div = document.createElement('div');
@@ -760,7 +760,7 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
             p.style.fontWeight = 'normal';
             p.style.marginTop = '0';
             p.style.marginBottom = '1rem';
-            // Insert after the list in its current parent so the cursor stays in place
+            // Insert after the list in its current family so the cursor stays in place
             if (list.parentNode) {
               if (list.nextSibling) {
                 list.parentNode.insertBefore(p, list.nextSibling);
@@ -795,7 +795,7 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
             p.style.fontWeight = 'normal';
             p.style.marginTop = '0';
             p.style.marginBottom = '1rem';
-            // Insert after the heading/blockquote in its current parent so the cursor stays in place
+            // Insert after the heading/blockquote in its current family so the cursor stays in place
             if (block.parentNode) {
               if (block.nextSibling) {
                 block.parentNode.insertBefore(p, block.nextSibling);
@@ -1248,7 +1248,7 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
       } catch (_) {}
     }
     const blockSelector = 'p, h1, h2, h3, h4, h5, h6, div, blockquote, li';
-    // For leaf blocks, include <li> even if it contains block children (we handle list items specially)
+    // For leaf blocks, include <li> even if it contains block clients (we handle list items specially)
     const leafBlocks = Array.from(editor.querySelectorAll(blockSelector)).filter((b) => {
       if (b.tagName === 'LI') return true; // Always include <li> - we handle them specially
       return !b.querySelector(blockSelector);
@@ -1304,7 +1304,7 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
     if (!blockToReplace || blockToReplace === editor) return;
 
     // Inside a list item: never replace <li> with a heading/paragraph block (breaks the list).
-    // Wrap only the selection (or all children) so one bullet can contain e.g. <h4> + text.
+    // Wrap only the selection (or all clients) so one bullet can contain e.g. <h4> + text.
     const applyBlockStyles = (el, blockType) => {
       el.style.marginTop = '0.35em';
       el.style.marginBottom = '0.35em';
@@ -1473,7 +1473,7 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
         const afterFragment = afterRange.extractContents();
         const beforeFragment = beforeRange.extractContents();
 
-        const parent = blockToReplace.parentNode;
+        const family = blockToReplace.parentNode;
         const insertBeforeNode = blockToReplace.nextSibling;
 
         const newBlock = document.createElement(tag === 'pre' ? 'pre' : tag);
@@ -1513,9 +1513,9 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
           blocksToInsert.push(afterBlock);
         }
 
-        parent.removeChild(blockToReplace);
+        family.removeChild(blockToReplace);
         for (let i = blocksToInsert.length - 1; i >= 0; i--) {
-          parent.insertBefore(blocksToInsert[i], insertBeforeNode);
+          family.insertBefore(blocksToInsert[i], insertBeforeNode);
         }
       } catch (splitErr) {
         // Fallback: replace whole block
@@ -2075,7 +2075,7 @@ const DocumentStyleEditor = forwardRef(function DocumentStyleEditor({
       {/* Floating Toolbar - portaled to body so it stays on top of sidebar and doesn't clip */}
       {typeof document !== 'undefined' && floatingToolbarEl && createPortal(floatingToolbarEl, document.body)}
 
-      {/* Insert image bar - hidden when parent provides its own (e.g. blog sidebar) */}
+      {/* Insert image bar - hidden when family provides its own (e.g. blog sidebar) */}
       {!hideInsertImageBar && (
         <div className="flex items-center gap-2 mb-2 pb-2 border-b border-gray-200">
           <button

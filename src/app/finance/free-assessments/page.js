@@ -94,8 +94,7 @@ export default function FinanceFreeAssessments() {
           client: a.client ? {
             first_name: a.client.first_name,
             last_name: a.client.last_name,
-            child_name: a.client.child_name
-          } : null,
+            } : null,
           psychologist: a.psychologist ? {
             first_name: a.psychologist.first_name,
             last_name: a.psychologist.last_name,
@@ -336,11 +335,7 @@ export default function FinanceFreeAssessments() {
                             {assessment.client?.first_name} {assessment.client?.last_name}
                           </div>
                         </div>
-                        {assessment.client?.child_name && (
-                          <div className="text-xs text-gray-500 ml-6">
-                            Child: {assessment.client.child_name}
-                          </div>
-                        )}
+                        
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                         {formatBookedAt(assessment.created_at)}
@@ -436,14 +431,7 @@ export default function FinanceFreeAssessments() {
                           {selectedAssessment.client?.first_name} {selectedAssessment.client?.last_name}
                         </div>
                       </div>
-                      {selectedAssessment.client?.child_name && (
-                        <div>
-                          <p className="text-xs font-medium text-slate-500 uppercase tracking-wide mb-1.5">Child Name</p>
-                          <div className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-900">
-                            {selectedAssessment.client.child_name}
-                          </div>
-                        </div>
-                      )}
+                      
                     </div>
                   </div>
 

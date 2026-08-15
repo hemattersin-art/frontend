@@ -6,7 +6,7 @@
  * Performance Notes:
  * - This page must remain a client component due to heavy interactivity (calendar, booking, modals)
  * - Main performance improvements come from:
- *   1. CLS fixes in child components (HeroSection, TherapyTypesSplit, etc.)
+ *   1. CLS fixes in client components (HeroSection, TherapyTypesSplit, etc.)
  *   2. Image optimization with proper dimensions
  *   3. Code splitting where possible
  * - Consider splitting into smaller components for better code splitting in future
@@ -260,19 +260,19 @@ const TherapistProfileContent = ({ slug, packageId }) => {
   const [loadingPackages, setLoadingPackages] = useState(false);
   const [detailsFetched, setDetailsFetched] = useState({});
   const [childSpecFuTiers, setChildSpecFuTiers] = useState({
-    parent: DEFAULT_CHILD_SPEC_FU_TIER,
-    child: DEFAULT_CHILD_SPEC_FU_TIER,
+    family: DEFAULT_CHILD_SPEC_FU_TIER,
+    client: DEFAULT_CHILD_SPEC_FU_TIER,
     family: DEFAULT_CHILD_SPEC_FU_TIER,
   });
 
   const isChildSpecialistDoctor =
-    selectedDoctor?.specialist_category === 'child_specialist' ||
-    (!!selectedDoctor?.child_specialist_pricing?.initial &&
+    selectedDoctor?.specialist_category === 'specialist' ||
+    (!!selectedDoctor?.specialist_pricing?.initial &&
       selectedDoctor?.specialist_category !== 'better_parent');
   const childSpecInitPackages = useMemo(() => {
     const init = packages.filter((p) => p.package_type?.startsWith('cs_init_'));
     const rank = (pkg) => {
-      const m = /^cs_init_(parent|child|family)$/.exec(pkg.package_type || '');
+      const m = /^cs_init_(family|client|family)$/.exec(pkg.package_type || '');
       const suffix = m?.[1];
       const idx = suffix ? CHILD_SPEC_VARIANT_DISPLAY_ORDER.indexOf(suffix) : -1;
       return idx >= 0 ? idx : CHILD_SPEC_VARIANT_DISPLAY_ORDER.length;
@@ -282,8 +282,8 @@ const TherapistProfileContent = ({ slug, packageId }) => {
 
   const CHILD_SPEC_FU_SUFFIXES = CHILD_SPEC_VARIANT_DISPLAY_ORDER;
   const CHILD_SPEC_VARIANT_LABELS = {
-    parent: 'Parent only',
-    child: 'Child only',
+    family: 'Family only',
+    client: 'Client only',
     family: 'Family',
   };
   const CHILD_SPEC_FU_TIER_OPTIONS = [
@@ -1373,7 +1373,7 @@ const TherapistProfileContent = ({ slug, packageId }) => {
             key: paymentData.keyId,
             amount: paymentData.amountInPaise,
             currency: paymentData.currency || 'INR',
-            name: paymentData.name || 'Little Care',
+            name: paymentData.name || 'HeMatters',
             description: paymentData.description,
             order_id: paymentData.orderId,
             prefill: paymentData.prefill || {},
@@ -1458,7 +1458,7 @@ const TherapistProfileContent = ({ slug, packageId }) => {
             console.error('❌ Razorpay payment failed:', response);
             let errorMessage =
               response.error?.reason === 'payment_risk_check_failed'
-                ? 'Payment was declined by the bank or payment security checks. This is not a booking error—try another card, UPI, or contact your bank. You can also reach Little Care for help.'
+                ? 'Payment was declined by the bank or payment security checks. This is not a booking error—try another card, UPI, or contact your bank. You can also reach HeMatters for help.'
                 : response.error?.description || 'Payment failed. Please try again.';
             showError(errorMessage, 'Payment Failed');
             setIsBooking(false);
@@ -1774,8 +1774,8 @@ const TherapistProfileContent = ({ slug, packageId }) => {
 
   useEffect(() => {
     setChildSpecFuTiers({
-      parent: DEFAULT_CHILD_SPEC_FU_TIER,
-      child: DEFAULT_CHILD_SPEC_FU_TIER,
+      family: DEFAULT_CHILD_SPEC_FU_TIER,
+      client: DEFAULT_CHILD_SPEC_FU_TIER,
       family: DEFAULT_CHILD_SPEC_FU_TIER,
     });
   }, [selectedDoctor?.id]);
@@ -1946,10 +1946,10 @@ const TherapistProfileContent = ({ slug, packageId }) => {
                         if (name.includes('irene') || name.includes('marium')) return '/irene.jpeg';
                         if (name.includes('doug') || name.includes('douglas')) return '/doug.png';
                         if (name.includes('ashley') || name.includes('ash')) return '/mainlogo.webp';
-                        if (name.includes('child') || name.includes('teen')) return '/kids.png';
+                        if (name.includes('client') || name.includes('teen')) return '/kids.png';
                         return null;
                       })()}
-                      alt={`${selectedDoctor.name || selectedDoctor.first_name} - Child psychologist profile photo`}
+                      alt={`${selectedDoctor.name || selectedDoctor.first_name} - psychologist profile photo`}
                     className="w-full h-full object-cover"
                       onError={(e) => {
                         // Fallback to initials if image fails to load
@@ -1967,7 +1967,7 @@ const TherapistProfileContent = ({ slug, packageId }) => {
                                                        selectedDoctor.name.toLowerCase().includes('marium') ||
                                                        selectedDoctor.name.toLowerCase().includes('doug') ||
                                                        selectedDoctor.name.toLowerCase().includes('ashley') ||
-                                                       selectedDoctor.name.toLowerCase().includes('child')))) ? 'none' : 'flex',
+                                                       selectedDoctor.name.toLowerCase().includes('client')))) ? 'none' : 'flex',
                       width: "100%",
                       height: "100%",
                       background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
@@ -2036,10 +2036,10 @@ const TherapistProfileContent = ({ slug, packageId }) => {
                       if (name.includes('irene') || name.includes('marium')) return '/irene.jpeg';
                       if (name.includes('doug') || name.includes('douglas')) return '/doug.png';
                       if (name.includes('ashley') || name.includes('ash')) return '/mainlogo.webp';
-                      if (name.includes('child') || name.includes('teen')) return '/kids.png';
+                      if (name.includes('client') || name.includes('teen')) return '/kids.png';
                       return null;
                     })()}
-                    alt={`${selectedDoctor.name || selectedDoctor.first_name} - Child psychologist profile photo`}
+                    alt={`${selectedDoctor.name || selectedDoctor.first_name} - psychologist profile photo`}
                   className="w-full h-full object-cover"
                     onError={(e) => {
                       // Fallback to initials if image fails to load
@@ -2057,7 +2057,7 @@ const TherapistProfileContent = ({ slug, packageId }) => {
                                                      selectedDoctor.name.toLowerCase().includes('marium') ||
                                                      selectedDoctor.name.toLowerCase().includes('doug') ||
                                                      selectedDoctor.name.toLowerCase().includes('ashley') ||
-                                                     selectedDoctor.name.toLowerCase().includes('child')))) ? 'none' : 'flex',
+                                                     selectedDoctor.name.toLowerCase().includes('client')))) ? 'none' : 'flex',
                     width: "100%",
                     height: "100%",
                     background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
@@ -2495,7 +2495,7 @@ const TherapistProfileContent = ({ slug, packageId }) => {
                   <>
                     <p className="text-sm font-medium text-[#3f2e73] mb-3">Select Package</p>
                     
-                    {/* Child specialist before psychiatrist so titles like Neuropsychiatrist still get CS packages */}
+                    {/* Client specialist before psychiatrist so titles like Neuropsychiatrist still get CS packages */}
                     {isChildSpecialistDoctor ? (
                       loadingPackages ? (
                         <div className="text-center py-6">
@@ -2508,7 +2508,7 @@ const TherapistProfileContent = ({ slug, packageId }) => {
                           <p className="text-sm font-semibold text-[#3f2e73] mb-2">Initial session</p>
                           <div className="space-y-1">
                             {childSpecInitPackages.map((pkg) => {
-                              const suffix = /^cs_init_(parent|child|family)$/.exec(
+                              const suffix = /^cs_init_(family|client|family)$/.exec(
                                 pkg.package_type || ''
                               )?.[1];
                               const label =
@@ -2634,7 +2634,7 @@ const TherapistProfileContent = ({ slug, packageId }) => {
                       </div>
                       ) : (
                         <p className="text-xs text-amber-800 text-center py-2">
-                          Child specialist packages are not available yet. Please refresh the page or contact support.
+                          Client specialist packages are not available yet. Please refresh the page or contact support.
                         </p>
                       )
                     ) : getDoctorDesignation(selectedDoctor).toLowerCase().includes('psychiatrist') ? (

@@ -233,10 +233,10 @@ export default function Footer({ isHomePage = false, isCmsPage = false, isTherap
                 }}>
                     <div className="text-center max-w-full mx-auto px-4">
                         <h4 className="footer-heading mb-2 font-semibold max-w-full" style={{ lineHeight: '1.1' }}>
-                            Start Your Child's Therapy Journey Today
+                            Start Your Therapy Journey Today
                         </h4>
                         <p className="footer-description text-sm md:text-base text-gray-700 mb-8 max-w-full">
-                            Connect with a trusted child psychologist in-network who can support your child's mental well-being.
+                            Connect with a trusted psychologist who understands the unique challenges men face.
                         </p>
                         <button 
                             className="bg-gray-800 hover:bg-gray-900 text-white font-normal py-2 px-4 md:py-3 md:px-6 rounded-full text-sm md:text-base transition-colors duration-200"
@@ -256,7 +256,7 @@ export default function Footer({ isHomePage = false, isCmsPage = false, isTherap
                             Ready to join?
                         </h4>
                         <p className="footer-description text-sm md:text-base text-gray-700 mb-8">
-                            Explore upcoming sessions, reserve your seat, and start your family learning journey with Little Care.
+                            Explore upcoming sessions, reserve your seat, and start your family learning journey with HeMatters.
                         </p>
                         <button
                             className="text-white px-5 py-2 md:px-7 md:py-2.5 rounded-3xl text-sm md:text-base font-semibold transition-all duration-200 shadow-sm"
@@ -285,7 +285,7 @@ export default function Footer({ isHomePage = false, isCmsPage = false, isTherap
                         <p className="footer-description text-sm md:text-base text-gray-700 mb-8">
                             {pathname === '/about'
                                 ? 'Care doesn’t end here.'
-                                : 'Book a free 20 minutes session with our child psychologist.'}
+                                : 'Book a free 20 minutes session with our psychologist.'}
                         </p>
                         <div className="flex items-center justify-center gap-3">
                             <a
@@ -356,13 +356,13 @@ export default function Footer({ isHomePage = false, isCmsPage = false, isTherap
                                         ))}
                                     </ul>
                                 </div>
-                                {/* Category: Child Development & Learning */}
+                                {/* Category: Client Development & Learning */}
                                 <div className="space-y-1 mt-1 md:mt-2 text-left">
                                     <button
                                         onClick={() => toggleSection('c_development')}
                                         className="flex w-full items-center justify-between font-normal text-white/90 cursor-pointer text-left"
                                     >
-                                        <h2 className="footer-submenu-item text-left" suppressHydrationWarning>Child Development & Learning</h2>
+                                        <h2 className="footer-submenu-item text-left" suppressHydrationWarning>Client Development & Learning</h2>
                                         <svg className={`w-4 h-4 transition-transform ${openSections.c_development ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                                         </svg>
@@ -567,11 +567,11 @@ export default function Footer({ isHomePage = false, isCmsPage = false, isTherap
                 <div className="w-full flex flex-col justify-center px-8 md:px-16 lg:px-24 mt-4">
                     <div className="w-full h-px my-8 bg-white/40"></div>
                     <div className="mt-0 text-white">
-                        <h5 className="mb-4 text-left md:text-left "><span className="italic text-[20px] md:text-[28px]" style={{ color: '#eae5ff' }}>We're</span> <span className="text-[22px] md:text-[28px]">Little Care</span></h5>
+                        <h5 className="mb-4 text-left md:text-left "><span className="italic text-[20px] md:text-[28px]" style={{ color: '#eae5ff' }}>We're</span> <span className="text-[22px] md:text-[28px]">HeMatters</span></h5>
                         <div className="space-y-3 text-left md:text-left">
                             
                             <div className="text-base md:text-lg text-white/70 leading-[1] p2">
-                             A team of psychologists who believe every child and parent deserves understanding, guidance, and a space to grow emotionally and happily.
+                             A team of psychologists who believe every client and family deserves understanding, guidance, and a space to grow emotionally and happily.
                             </div>
                             <div className="w-full h-px mt-10 mb-3 bg-white/40"></div>
 
@@ -583,7 +583,7 @@ export default function Footer({ isHomePage = false, isCmsPage = false, isTherap
                         </div>
                         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 text-white/90 text-sm mt-6">
                             <p className="p2 text-center xl:text-left">
-                                <span style={{ color: '#3f2e73', display: 'inline-block', marginRight: '2px' }}>©</span> Little Care by Koott Care Pvt. Ltd. All rights reserved
+                                <span style={{ color: '#3f2e73', display: 'inline-block', marginRight: '2px' }}>©</span> HeMatters by Koott Care Pvt. Ltd. All rights reserved
                             </p>
                             <div className="flex flex-wrap items-center justify-center xl:justify-end gap-x-6 gap-y-3">
                                 <a href="/terms-and-conditions" className="hover:text-white transition-colors">TERMS AND CONDITIONS</a>

@@ -8,9 +8,9 @@ export default function AssessmentInfoCard({ cmsData = {} }) {
   // const [open, setOpen] = React.useState(false);
   const {
     title = 'Assessment Overview',
-    description = 'Our assessment package is designed to give you a clear understanding of your child’s emotional, behavioural, and learning needs.',
-    sessionsInfo = 'The first session will be taken by a Consultant Psychologist to understand your child’s background, concerns, and goals, and to plan the right set of assessments.',
-    detailedSessionsInfo = 'The other three sessions will be taken by a Clinical Psychologist who will conduct detailed assessments and observations to explore your child’s strengths and areas that may need support.',
+    description = 'Our assessment package is designed to give you a clear understanding of your client’s emotional, behavioural, and learning needs.',
+    sessionsInfo = 'The first session will be taken by a Consultant Psychologist to understand your client’s background, concerns, and goals, and to plan the right set of assessments.',
+    detailedSessionsInfo = 'The other three sessions will be taken by a Clinical Psychologist who will conduct detailed assessments and observations to explore your client’s strengths and areas that may need support.',
     reportInfo = 'After the sessions, you’ll receive a detailed report along with clear guidance on the next steps for therapy, school, or home support.',
     paragraphs = [],
     slug,

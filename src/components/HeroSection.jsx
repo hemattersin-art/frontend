@@ -38,11 +38,11 @@ export default function HeroSection({ therapyType = "individual", cmsData = null
       image: "/kids.png",
       alt: "Family in therapy session"
     },
-    child: {
+    client: {
       title: "Take the first step,\nchild therapy\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better child\nmental health. Explore licensed, in-network child therapists online who\nspecialise in supporting children's emotional growth.",
+      description: "Rula makes it simple to take the first step towards better client\nmental health. Explore licensed, in-network client therapists online who\nspecialise in supporting clients's emotional growth.",
       image: "/kids.png",
-      alt: "Child in therapy session"
+      alt: "Client in therapy session"
     },
     teen: {
       title: "Take the first step,\nteen therapy\nthrough Rula.",
@@ -58,68 +58,68 @@ export default function HeroSection({ therapyType = "individual", cmsData = null
     },
     "big-emotions": {
       title: "Take the first step,\nBig Emotions (CBT - Kids)\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better emotional\nregulation for your child. Explore licensed, in-network therapists online who\nspecialise in Cognitive Behavioral Therapy for children.",
+      description: "Rula makes it simple to take the first step towards better emotional\nregulation for your client. Explore licensed, in-network therapists online who\nspecialise in Cognitive Behavioral Therapy for clients.",
       image: "/kids.png",
-      alt: "Child learning emotional regulation"
+      alt: "Client learning emotional regulation"
     },
     "adhd-attention": {
       title: "Take the first step,\nADHD or Attention struggles\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better focus\nand attention for your child. Explore licensed, in-network therapists online who\nspecialise in ADHD support and attention training.",
+      description: "Rula makes it simple to take the first step towards better focus\nand attention for your client. Explore licensed, in-network therapists online who\nspecialise in ADHD support and attention training.",
       image: "/kids.png",
-      alt: "Child with ADHD support"
+      alt: "Client with ADHD support"
     },
     "behavioral-coaching": {
       title: "Take the first step,\nBehavioral Coaching\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better behavior\nmanagement for your child. Explore licensed, in-network therapists online who\nspecialise in behavioral coaching and positive reinforcement.",
+      description: "Rula makes it simple to take the first step towards better behavior\nmanagement for your client. Explore licensed, in-network therapists online who\nspecialise in behavioral coaching and positive reinforcement.",
       image: "/kids.png",
-      alt: "Child behavioral coaching session"
+      alt: "Client behavioral coaching session"
     },
     "communication-social-skills": {
       title: "Take the first step,\nCommunication & Social Skills\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better communication\nand social skills for your child. Explore licensed, in-network therapists online who\nspecialise in social development and communication training.",
+      description: "Rula makes it simple to take the first step towards better communication\nand social skills for your client. Explore licensed, in-network therapists online who\nspecialise in social development and communication training.",
       image: "/kids.png",
-      alt: "Child learning social skills"
+      alt: "Client learning social skills"
     },
     "anxiety-sadness": {
-      title: "Helping Kids Find Calm: Child Anxiety Counseling Online",
-      description: "Our licensed child therapists specialize in child anxiety counseling online, offering personalized care to help kids manage their worries and feel safe. Parents also receive meaningful support for child anxiety, so the whole family feels stronger.",
+      title: "Helping Kids Find Calm: Client Anxiety Counseling Online",
+      description: "Our licensed client therapists specialize in client anxiety counseling online, offering personalized care to help kids manage their worries and feel safe. Families also receive meaningful support for client anxiety, so the whole family feels stronger.",
       image: "/kids.png",
-      alt: "Child managing anxiety and sadness",
+      alt: "Client managing anxiety and sadness",
       features: [
-        "Licensed Child Therapists Who Understand Kids",
+        "Licensed Client Therapists Who Understand Kids",
         "Online Sessions From the Comfort of Home",
         "Affordable & Accessible Care"
       ]
     },
     "overthinking-ocd": {
       title: "Take the first step,\nOverthinking & OCD\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better mental\npatterns for your child. Explore licensed, in-network therapists online who\nspecialise in OCD treatment and thought management.",
+      description: "Rula makes it simple to take the first step towards better mental\npatterns for your client. Explore licensed, in-network therapists online who\nspecialise in OCD treatment and thought management.",
       image: "/kids.png",
-      alt: "Child managing OCD and overthinking"
+      alt: "Client managing OCD and overthinking"
     },
     "exam-fear-study-stress": {
       title: "Take the first step,\nExam Fear & Study Stress\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better academic\nperformance and stress management for your child. Explore licensed, in-network therapists online who\nspecialise in study skills and test anxiety.",
+      description: "Rula makes it simple to take the first step towards better academic\nperformance and stress management for your client. Explore licensed, in-network therapists online who\nspecialise in study skills and test anxiety.",
       image: "/kids.png",
-      alt: "Child managing exam stress"
+      alt: "Client managing exam stress"
     },
     "learning-difficulties": {
       title: "Take the first step,\nLearning Difficulties (Remedial)\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards better learning\noutcomes for your child. Explore licensed, in-network therapists online who\nspecialise in remedial education and learning support.",
+      description: "Rula makes it simple to take the first step towards better learning\noutcomes for your client. Explore licensed, in-network therapists online who\nspecialise in remedial education and learning support.",
       image: "/kids.png",
-      alt: "Child with learning support"
+      alt: "Client with learning support"
     },
     "trauma-abuses": {
       title: "Take the first step,\nTrauma & Abuses\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards healing and\nrecovery for your child. Explore licensed, in-network therapists online who\nspecialise in trauma-informed care and abuse recovery.",
+      description: "Rula makes it simple to take the first step towards healing and\nrecovery for your client. Explore licensed, in-network therapists online who\nspecialise in trauma-informed care and abuse recovery.",
       image: "/kids.png",
-      alt: "Child trauma recovery session"
+      alt: "Client trauma recovery session"
     },
     "confidence-self-esteem": {
       title: "Take the first step,\nConfidence & Self-esteem\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards building\nconfidence and self-esteem for your child. Explore licensed, in-network therapists online who\nspecialise in self-worth and confidence building.",
+      description: "Rula makes it simple to take the first step towards building\nconfidence and self-esteem for your client. Explore licensed, in-network therapists online who\nspecialise in self-worth and confidence building.",
       image: "/kids.png",
-      alt: "Child building confidence"
+      alt: "Client building confidence"
     },
     "family-conflict-recovery": {
       title: "Take the first step,\nFamily Conflict Recovery\nthrough Rula.",
@@ -129,27 +129,27 @@ export default function HeroSection({ therapyType = "individual", cmsData = null
     },
     "grief-loss": {
       title: "Take the first step,\nGrief & Loss\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards processing\ngrief and loss for your child. Explore licensed, in-network therapists online who\nspecialise in grief counseling and loss support.",
+      description: "Rula makes it simple to take the first step towards processing\ngrief and loss for your client. Explore licensed, in-network therapists online who\nspecialise in grief counseling and loss support.",
       image: "/kids.png",
-      alt: "Child grief counseling"
+      alt: "Client grief counseling"
     },
     "fear-phobias-support": {
       title: "Take the first step,\nFear & Phobias Support\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards overcoming\nfears and phobias for your child. Explore licensed, in-network therapists online who\nspecialise in phobia treatment and fear management.",
+      description: "Rula makes it simple to take the first step towards overcoming\nfears and phobias for your client. Explore licensed, in-network therapists online who\nspecialise in phobia treatment and fear management.",
       image: "/kids.png",
-      alt: "Child overcoming fears"
+      alt: "Client overcoming fears"
     },
     "autism-support": {
       title: "Take the first step,\nAutism Support\nthrough Rula.",
-      description: "Rula makes it simple to take the first step towards comprehensive\nsupport for your child with autism. Explore licensed, in-network therapists online who\nspecialise in autism spectrum support and development.",
+      description: "Rula makes it simple to take the first step towards comprehensive\nsupport for your client with autism. Explore licensed, in-network therapists online who\nspecialise in autism spectrum support and development.",
       image: "/kids.png",
-      alt: "Child with autism support"
+      alt: "Client with autism support"
     }
   };
 
   // Default hero feature bullets for all CMS pages
   const defaultFeatures = [
-    "Licensed Child Therapists Who Understands Kids",
+    "Licensed Client Therapists Who Understands Kids",
     "Online sessions that make a real difference.",
     "Affordable & Accessible Care"
   ];
@@ -306,7 +306,7 @@ export default function HeroSection({ therapyType = "individual", cmsData = null
                  {currentContent.image ? (
                    <Image
                      src={currentContent.image}
-                     alt={currentContent.title ? `${currentContent.title} - Hero illustration for child counseling and parent support` : (currentContent.alt || "Child counseling and parent support hero illustration")}
+                     alt={currentContent.title ? `${currentContent.title} - Hero illustration for client counseling and family support` : (currentContent.alt || "Client counseling and family support hero illustration")}
                      fill
                      className="object-cover"
                      priority

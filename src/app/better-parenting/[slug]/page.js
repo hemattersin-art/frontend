@@ -36,12 +36,12 @@ export async function generateMetadata({ params, searchParams }) {
         data.seo_title ||
         data.hero_title ||
         (slug
-          ? `${slug.replace(/[-_]/g, ' ')} - Better Parenting | Little Care`
-          : 'Better Parenting - Little Care');
+          ? `${slug.replace(/[-_]/g, ' ')} - Better Parenting | HeMatters`
+          : 'Better Parenting - HeMatters');
       const description =
         data.seo_description ||
         data.hero_subtext ||
-        'Gentle, practical coaching to help parents support their child’s emotional and behavioural needs.';
+        'Gentle, practical coaching to help families support their client’s emotional and behavioural needs.';
       // Always use favicon.png for social sharing (as per requirements)
       const ogImage = 'https://www.little.care/favicon.png';
 
@@ -52,14 +52,14 @@ export async function generateMetadata({ params, searchParams }) {
           title,
           description,
           type: 'website',
-          siteName: 'Little Care',
+          siteName: 'HeMatters',
           url: `https://www.little.care/better-parenting/${slug}`,
           images: [
             {
               url: ogImage,
               width: 1200,
               height: 630,
-              alt: 'Little Care logo',
+              alt: 'HeMatters logo',
             },
           ],
         },
@@ -83,13 +83,13 @@ export async function generateMetadata({ params, searchParams }) {
       `${slug.replace(
         /[-_]/g,
         ' ',
-      )} - Better Parenting | Little Care`) ||
-    'Better Parenting - Little Care';
+      )} - Better Parenting | HeMatters`) ||
+    'Better Parenting - HeMatters';
 
   return {
     title: fallbackTitle,
     description:
-      'Gentle, practical coaching to help parents support their child’s emotional and behavioural needs.',
+      'Gentle, practical coaching to help families support their client’s emotional and behavioural needs.',
     alternates: {
       canonical: `https://www.little.care/better-parenting/${slug}`,
     },
@@ -259,7 +259,7 @@ export default async function BetterParentingDynamicPage({ params, searchParams 
                   <div style={{ position: 'absolute', left: 18, bottom: 18, zIndex: 2, display: 'flex', flexDirection: 'column', gap: 6, width: '85%' }}>
                     <div style={{ color: '#fff', fontWeight: 700, fontSize: '1.05rem', textShadow: '0 2px 8px rgba(0,0,0,0.25)' }}>{name}</div>
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
-                      {(doc.area_of_expertise && Array.isArray(doc.area_of_expertise) && doc.area_of_expertise.length > 0 ? doc.area_of_expertise.slice(0, 1) : ['Child Therapy']).map((exp, i) => (
+                      {(doc.area_of_expertise && Array.isArray(doc.area_of_expertise) && doc.area_of_expertise.length > 0 ? doc.area_of_expertise.slice(0, 1) : ['Client Therapy']).map((exp, i) => (
                         <span
                           key={i}
                           style={{
